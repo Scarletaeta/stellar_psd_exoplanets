@@ -33,7 +33,7 @@ data/drop_multi_st_True/.DS_Store
 data/exoplanets/__pycache__/
 data/exoplanets/.ipynb_checkpoints/
 data/exoplanets/.DS_Store
-data/Gaia/DR3/all_gdr3/
+#data/Gaia/DR3/all_gdr3/
 data/Gaia/__pycache__/
 data/Gaia/.ipynb_checkpoints/
 data/Gaia/.DS_Store
@@ -47,10 +47,10 @@ data/phase_space_densities/2025_01_23_v2/__pycache__/
 # Has folders in folders...
 data/phase_space_densities/2025_01_23_v2/.ipynb_checkpoints
 data/phase_space_densities/2025_01_23_v2/.DS_Store
-data/phase_space_densities/2025_01_23_v2/host_star_phase_space_densities/densities/*
-data/phase_space_densities/2025_01_23_v2/classifications_gmm/csv/*
-data/phase_space_densities/2025_01_23_v2/classifications_gmm/pickle/*
-data/phase_space_densities/2025_01_23_v2/classifications_gmm/figures/*
+#data/phase_space_densities/2025_01_23_v2/host_star_phase_space_densities/densities/*
+#data/phase_space_densities/2025_01_23_v2/classifications_gmm/csv/*
+#data/phase_space_densities/2025_01_23_v2/classifications_gmm/pickle/*
+#data/phase_space_densities/2025_01_23_v2/classifications_gmm/figures/*
 data/simbad/__pycache__/
 data/simbad/.ipynb_checkpoints/
 data/simbad/.DS_Store
@@ -58,8 +58,8 @@ data/stellar_catalogue/__pycache__/
 # Has folders in folders...
 data/stellar_catalogue/.ipynb_checkpoints/
 data/stellar_catalogue/.DS_Store
-data/stellar_catalogue/figures/*
-data/stellar_catalogue/astrometry/figures/*
+#data/stellar_catalogue/figures/*
+#data/stellar_catalogue/astrometry/figures/*
 
 energy_distance_tests/__pycache__/
 energy_distance_tests/.ipynb_checkpoints
@@ -84,7 +84,7 @@ preprocessing/gaia_dr3_data.h5
 preprocessing/gdr3_all_source_ids.csv
 preprocessing/gdr3_all_source_ids.vot
 
-results/*
+#results/*
 # Has folders in folders...
 
 
