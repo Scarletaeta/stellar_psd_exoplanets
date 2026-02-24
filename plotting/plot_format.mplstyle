@@ -1,0 +1,30 @@
+# === FONT SETTINGS ===
+font.size: 12
+axes.labelsize: 14
+axes.titlesize: 14
+xtick.labelsize: 14
+ytick.labelsize: 14
+legend.fontsize: 12
+figure.titlesize: 14
+
+# === AXES SETTINGS ===
+axes.facecolor: lightgrey
+axes.grid: True
+axes.axisbelow: True
+
+# === LINE SETTINGS ===
+lines.linewidth: 1.2
+lines.markersize: 8
+lines.markeredgecolor: none
+scatter.edgecolors: none
+
+# === COLORMAPS ===
+image.cmap: inferno_r
+
+# === TICKS ===
+xtick.direction: in
+ytick.direction: in
+xtick.major.size: 7
+ytick.major.size: 7
+xtick.minor.size: 3
+ytick.minor.size: 3

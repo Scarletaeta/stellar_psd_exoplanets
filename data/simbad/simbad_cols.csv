@@ -1,0 +1,297 @@
+table_name,column_name,datatype,description,unit,ucd
+allfluxes,B,DOUBLE,,,phot.mag;em.opt.B
+allfluxes,F150W,DOUBLE,JWST NIRCam F150W,,phot.mag;em.NIR
+allfluxes,F200W,DOUBLE,JWST NIRCam F200W,,phot.mag;em.NIR
+allfluxes,F444W,DOUBLE,JWST NIRCam F444W,,phot.mag;em.NIR
+allfluxes,G,DOUBLE,,,phot.mag;em.opt.G
+allfluxes,H,DOUBLE,,,phot.mag;em.IR.H
+allfluxes,I,DOUBLE,,,phot.mag;em.opt.I
+allfluxes,J,DOUBLE,,,phot.mag;em.IR.J
+allfluxes,K,DOUBLE,,,phot.mag;em.IR.K
+allfluxes,R,DOUBLE,,,phot.mag;em.opt.R
+allfluxes,U,DOUBLE,,,phot.mag;em.opt.U
+allfluxes,V,DOUBLE,,,phot.mag;em.opt.V
+allfluxes,g_,DOUBLE,,,phot.mag;em.opt.B
+allfluxes,i_,DOUBLE,,,phot.mag;em.opt.I
+allfluxes,oidref,BIGINT,Object internal identifier,,
+allfluxes,r_,DOUBLE,,,phot.mag;em.opt.R
+allfluxes,u_,DOUBLE,,,phot.mag;em.opt.U
+allfluxes,z_,DOUBLE,,,phot.mag;em.opt.I
+alltypes,oidref,BIGINT,Object internal identifier,,
+alltypes,otypes,VARCHAR,List of all object types concatenated with pipe,,src.class
+author,name,VARCHAR,Author of a bibliographical reference,,meta.bib.author
+author,oidbibref,BIGINT,Bibcode internal identifier,,meta.record;meta.bib
+author,pos,SMALLINT,Position of the author in the bib ref,,meta.number;meta.bib.author
+basic,dec,DOUBLE,Declination,deg,pos.eq.dec;meta.main
+basic,main_id,VARCHAR,Main identifier for an object,,meta.id;meta.main
+basic,otype_txt,VARCHAR,Object type,,src.class
+basic,ra,DOUBLE,Right ascension,deg,pos.eq.ra;meta.main
+basic,coo_bibcode,CHAR,Coordinate reference,,meta.bib.bibcode;pos.eq
+basic,coo_err_angle,SMALLINT,Coordinate error angle,deg,pos.posAng;pos.errorEllipse;pos.eq
+basic,coo_err_maj,REAL,Coordinate error major axis,mas,phys.angSize.smajAxis;pos.errorEllipse;pos.eq
+basic,coo_err_maj_prec,SMALLINT,Coordinate error major axis precision,,
+basic,coo_err_min,REAL,Coordinate error minor axis,mas,phys.angSize.sminAxis;pos.errorEllipse;pos.eq
+basic,coo_err_min_prec,SMALLINT,Coordinate error minor axis precision,,
+basic,coo_qual,CHAR,Coordinate quality,,meta.code.qual;pos.eq
+basic,coo_wavelength,CHAR,"Wavelength class for the origin of the coordinates (R,I,V,U,X,G)",,instr.bandpass;pos.eq
+basic,dec_prec,SMALLINT,Declination precision,,
+basic,galdim_angle,SMALLINT,Galaxy ellipse angle,deg,pos.posAng
+basic,galdim_bibcode,CHAR,Galaxy dimension reference,,meta.bib.bibcode;phys.angSize
+basic,galdim_majaxis,REAL,Angular size major axis,arcmin,phys.angSize.smajAxis
+basic,galdim_majaxis_prec,SMALLINT,Angular size major axis precision,,
+basic,galdim_minaxis,REAL,Angular size minor axis,arcmin,phys.angSize.sminAxis
+basic,galdim_minaxis_prec,SMALLINT,Angular size minor axis precision,,
+basic,galdim_qual,CHAR,Galaxy dimension quality,,meta.code.qual;phys.angSize
+basic,galdim_wavelength,CHAR,Wavelength class for the origin of the Galaxy dimension,,instr.bandpass;phys.angSize
+basic,hpx,BIGINT,Healpix number at ORDER=10,,meta.id
+basic,morph_bibcode,CHAR,morphological type reference,,meta.bib.bibcode;src.morph.type
+basic,morph_qual,CHAR,Morphological type quality,,meta.code.qual;src.morph.type
+basic,morph_type,VARCHAR,Morphological type,,src.morph.type
+basic,nbref,INTEGER,number of references,,meta.bib;meta.number
+basic,oid,BIGINT,Object internal identifier,,meta.record;meta.id
+basic,otype,VARCHAR,Object type,,src.class
+basic,plx_bibcode,CHAR,Parallax reference,,meta.bib.bibcode;pos.parallax.trig
+basic,plx_err,REAL,Parallax error,mas,stat.error;pos.parallax.trig
+basic,plx_err_prec,SMALLINT,Parallax error precision,,
+basic,plx_prec,SMALLINT,Parallax precision,,
+basic,plx_qual,CHAR,Parallax quality,,meta.code.qual;pos.parallax.trig
+basic,plx_value,DOUBLE,Parallax,mas,pos.parallax.trig
+basic,pm_bibcode,CHAR,Proper motion reference,,meta.bib.bibcode;pos.pm
+basic,pm_err_angle,SMALLINT,Proper motion error angle,deg,pos.posAng;pos.errorEllipse;pos.pm
+basic,pm_err_maj,REAL,Proper motion error major axis,mas.yr-1,phys.angSize.smajAxis;pos.errorEllipse;pos.pm
+basic,pm_err_maj_prec,SMALLINT,Proper motion error major axis precision,,
+basic,pm_err_min,REAL,Proper motion error minor axis,mas.yr-1,phys.angSize.sminAxis;pos.errorEllipse;pos.pm
+basic,pm_err_min_prec,SMALLINT,Proper motion error minor axis precision,,
+basic,pm_qual,CHAR,Proper motion quality,,meta.code.qual;pos.pm
+basic,pmdec,DOUBLE,Proper motion in DEC,mas.yr-1,pos.pm;pos.eq.dec
+basic,pmdec_prec,SMALLINT,Proper motion in DEC precision,,
+basic,pmra,DOUBLE,Proper motion in RA,mas.yr-1,pos.pm;pos.eq.ra
+basic,pmra_prec,SMALLINT,Proper motion in RA precision,,
+basic,ra_prec,SMALLINT,Right ascension precision,,
+basic,rvz_bibcode,CHAR,Radial velocity / redshift reference,,meta.bib.bibcode;spect.dopplerVeloc
+basic,rvz_err,REAL,Radial velocity / redshift error,km.s-1,stat.error;spect.dopplerVeloc
+basic,rvz_err_prec,SMALLINT,Radial velocity / redshift error precision,,
+basic,rvz_nature,CHAR,velocity / redshift nature,,meta.code;spect.dopplerVeloc
+basic,rvz_qual,CHAR,Radial velocity / redshift quality,,meta.code.qual;spect.dopplerVeloc
+basic,rvz_radvel,DOUBLE,Radial Velocity,km.s-1,spect.dopplerVeloc.opt
+basic,rvz_radvel_prec,SMALLINT,Radial velocity precision,,
+basic,rvz_redshift,DOUBLE,redshift,,src.redshift
+basic,rvz_redshift_prec,SMALLINT,redshift precision,,
+basic,rvz_type,CHAR,Radial velocity / redshift type,,
+basic,rvz_wavelength,CHAR,Wavelength class for the origin of the radial velocity/reshift,,instr.bandpass;spect.dopplerVeloc.opt
+basic,sp_bibcode,CHAR,spectral type reference,,meta.bib.bibcode;src.spType
+basic,sp_qual,CHAR,Spectral type quality,,meta.code.qual;src.spType
+basic,sp_type,VARCHAR,MK spectral type,,src.spType
+basic,update_date,date,Date of last modification,,time.processing
+basic,vlsr,DOUBLE,velocity in Local Standard of Rest reference frame,km.s-1,phys.veloc;pos.lsr;stat.mean
+basic,vlsr_bibcode,CHAR,Reference for the origin of the LSR velocity,,meta.bib.bibcode;phys.veloc;pos.lsr
+basic,vlsr_err,DOUBLE,Error incertainty of the VLSR velocity,km.s-1,stat.error;phys.veloc;pos.lsr
+basic,vlsr_max,REAL,Maximum for the mean value of the LSR velocity,km.s-1,phys.veloc;pos.lsr;stat.max
+basic,vlsr_min,REAL,Minimum for the mean value of the LSR velocity,km.s-1,phys.veloc;pos.lsr;stat.min
+basic,vlsr_wavelength,CHAR,Wavelength class for the origin of the LSR velocity,,instr.bandpass;phys.veloc;pos.lsr
+biblio,biblio,TEXT,List of Bibcodes separated with a pipe,,meta.record;meta.bib
+biblio,oidref,BIGINT,Object internal identifier,,meta.record;meta.id
+cat,cat_name,VARCHAR,Catalogue name,,meta.id;meta.dataset
+cat,description,UNICODECHAR,Catalogue description,,
+cat,size,INTEGER,Number of objects of the Catalogue in SIMBAD,,meta.id;meta.number
+filter,description,UNICODECHAR,flux filter description,,meta.note;instr.filter
+filter,filtername,VARCHAR,flux filter name,,instr.filter
+filter,unit,VARCHAR,physical unit name,,meta.unit
+flux,bibcode,CHAR,flux reference,,meta.bib.bibcode;phot.flux
+flux,filter,VARCHAR,flux filter name,,instr.filter
+flux,flux,REAL,,,phot.flux
+flux,flux_err,REAL,flux error,,stat.error;phot.mag
+flux,flux_err_prec,SMALLINT,flux error precision,,instr.precision;stat.error;phot.flux
+flux,flux_prec,SMALLINT,flux precision,,instr.precision;phot.flux
+flux,oidref,BIGINT,Object internal identifier,,
+flux,qual,CHAR,flux quality flag,,meta.code.qual;phot.flux
+h_link,child,BIGINT,child oid,,meta.record;meta.id
+h_link,link_bibcode,CHAR,link reference,,meta.bib.bibcode
+h_link,membership,SMALLINT,membership probability,percent,
+h_link,parent,BIGINT,parent oid,,meta.record;meta.id
+has_ref,obj_freq,SMALLINT,flag,,meta.id;meta.number
+has_ref,oidbibref,BIGINT,Bibcode internal identifier,,meta.record;meta.bib
+has_ref,oidref,BIGINT,Object internal identifier,,
+has_ref,ref_flag,SMALLINT,flag,,meta.code;meta.bib
+has_ref,ref_raw_id,VARCHAR,id like it appears in the article,,meta.id;meta.bib
+ident,id,VARCHAR,Identifier,,meta.id
+ident,oidref,BIGINT,Object internal identifier,,
+ids,ids,VARCHAR,List of all identifiers concatenated with pipe,,meta.id
+ids,oidref,BIGINT,Object internal identifier,,
+journals,journal,VARCHAR,Abbreviation for the journal,,meta.bib.journal
+journals,name,VARCHAR,Full name of the journal,,meta.bib.journal
+journals,years,VARCHAR,Range of years of this journal in the database,,time.publiYear;meta.bib
+keywords,keyword,UNICODECHAR,Keyword text and link,,meta.record
+keywords,oidbibref,BIGINT,Object internal identifier of reference,,meta.record;meta.id
+keywords,position,INTEGER,Position of the keyword in the publication,,meta.record
+mesDiameter,bibcode,CHAR,measurement bibcode,,meta.bib.bibcode
+mesDiameter,diameter,DOUBLE,Diameter value,,phys.angSize
+mesDiameter,diameter_prec,SMALLINT,Precision (# of decimal positions) associated with the column diameter,,
+mesDiameter,error,DOUBLE,Error,,stat.error
+mesDiameter,error_prec,SMALLINT,Precision (# of decimal positions) associated with the column error,,
+mesDiameter,filter,CHAR,filter or wavelength,,instr.filter
+mesDiameter,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesDiameter,method,CHAR,calculation method,,instr.setup
+mesDiameter,oidref,BIGINT,Object internal identifier,,
+mesDiameter,qual,CHAR,Quality,,meta.code.qual
+mesDiameter,unit,CHAR,Unit (mas/km),,meta.unit
+mesDistance,bibcode,CHAR,measurement bibcode,,meta.bib.bibcode
+mesDistance,dist,DOUBLE,Distance value,,pos.distance
+mesDistance,dist_prec,SMALLINT,Precision (# of decimal positions) associated with the column dist,,
+mesDistance,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesDistance,method,CHAR,distance calculation method,,instr.setup
+mesDistance,minus_err,DOUBLE,minus error,,stat.error
+mesDistance,minus_err_prec,SMALLINT,Precision (# of decimal positions) associated with the column minus_err,,
+mesDistance,oidref,BIGINT,Object internal identifier,,
+mesDistance,plus_err,DOUBLE,plus error,,stat.error
+mesDistance,plus_err_prec,SMALLINT,Precision (# of decimal positions) associated with the column plus_err,,
+mesDistance,qual,CHAR,Quality,,meta.code.qual
+mesDistance,unit,CHAR,"Unit (pc,kpc or Mpc)",,meta.unit
+mesFe_h,bibcode,CHAR,measurement bibcode,,meta.bib.bibcode
+mesFe_h,catno,CHAR,Star in the Cayrel et al. (1997A&AS..124..299C) compilation,,meta.id;meta.main
+mesFe_h,compstar,CHAR,Designates the comparison star from which the [Fe/H] value was obtained,,meta.id
+mesFe_h,fe_h,REAL,Metallicity index relative to the Sun,,phys.abund.Fe
+mesFe_h,fe_h_prec,SMALLINT,Precision (# of decimal positions) associated with the column fe_h,,
+mesFe_h,flag,CHAR,Flag on the [Fe/H] value,,meta.code.error
+mesFe_h,log_g,REAL,Decimal logarithm of the surface gravity,cm/s**2,phys.gravity
+mesFe_h,log_g_prec,SMALLINT,Precision (# of decimal positions) associated with the column log_g,,
+mesFe_h,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesFe_h,oidref,BIGINT,Object internal identifier,,
+mesFe_h,teff,INTEGER,Effective Temperature,unit-degK,phys.temperature.effective
+mesHerschel,alpha,CHAR,Right Ascension J2000,h:m:s,pos.eq.ra;meta.main
+mesHerschel,delta,CHAR,Declination J2000,d:m:s,pos.eq.dec;meta.main
+mesHerschel,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesHerschel,obsid,CHAR,Observation identifier,,meta.id;meta.main
+mesHerschel,oidref,BIGINT,Object internal identifier,,meta.record;meta.id
+mesISO,dec,DOUBLE,Declination,deg,pos.eq.dec;meta.main
+mesISO,dec_prec,SMALLINT,Precision (# of decimal positions) associated with the column dec,,
+mesISO,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesISO,obsid,CHAR,Observation identifier,,meta.id;meta.main
+mesISO,oidref,BIGINT,Object internal identifier,,
+mesISO,ra,DOUBLE,Right ascension,deg,pos.eq.ra;meta.main
+mesISO,ra_prec,SMALLINT,Precision (# of decimal positions) associated with the column ra,,
+mesIUE,abnormcode,CHAR,Abnormality code,,meta.code.qual
+mesIUE,aperture,CHAR,Aperture designation code,,instr.fov
+mesIUE,bibcode,CHAR,measurement bibcode,,meta.bib.bibcode
+mesIUE,camid,CHAR,Camera id,,meta.id;instr
+mesIUE,classcode,SMALLINT,IUE class code,,src.class
+mesIUE,comments,CHAR,Comments,,meta.note
+mesIUE,complid,CHAR,Complementary Identifier,,meta.id
+mesIUE,dispcode,CHAR,Dispersion code,,meta.code
+mesIUE,expqualcode,CHAR,Exposure quality code,,meta.code.class
+mesIUE,exptime,INTEGER,Effective exposure time,sec,time.expo
+mesIUE,fescount,INTEGER,FES count,,phot.count;em.opt
+mesIUE,fesmode,CHAR,FES mode,,meta.code
+mesIUE,flag,CHAR,Flag,,meta.code
+mesIUE,image,INTEGER,Image number,,obs.image
+mesIUE,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesIUE,name,CHAR,Homogenized Name,,meta.id;meta.main
+mesIUE,obsdate,CHAR,Observation date,,time.epoch
+mesIUE,obstime,CHAR,Observation time,,time.epoch
+mesIUE,oidref,BIGINT,Object internal identifier,,
+mesIUE,progid,CHAR,Observing Program Identification,,meta.id;obs
+mesIUE,station,CHAR,Station (V=Vilspa/G=Goddard),,meta.flag;instr.tel
+mesPLX,bibcode,CHAR,measurement bibcode,,meta.bib.bibcode
+mesPLX,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesPLX,obscode,CHAR,Observatory code,,meta.id;instr.obsty
+mesPLX,oidref,BIGINT,Object internal identifier,,
+mesPLX,plx,REAL,Parallaxe,arcsec,pos.parallax.trig
+mesPLX,plx_err,SMALLINT,sigma{plx},arcsec,stat.error
+mesPLX,plx_prec,SMALLINT,Precision (# of decimal positions) associated with the column plx,,
+mesPM,bibcode,CHAR,measurement bibcode,,meta.bib.bibcode
+mesPM,coosystem,CHAR,coordinates system designation,,pos.frame
+mesPM,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesPM,oidref,BIGINT,Object internal identifier,,
+mesPM,pmde,REAL,Proper motion DEC.,mas.yr-1,pos.pm;pos.eq.dec
+mesPM,pmde_err,REAL,sigma{pm-de},mas.yr-1,stat.error
+mesPM,pmde_err_prec,SMALLINT,Precision (# of decimal positions) associated with the column pmde_err,,
+mesPM,pmde_prec,SMALLINT,Precision (# of decimal positions) associated with the column pmde,,
+mesPM,pmra,REAL,Proper motion R.A.,mas.yr-1,pos.pm;pos.eq.ra
+mesPM,pmra_err,REAL,sigma{pm-ra},mas.yr-1,stat.error
+mesPM,pmra_err_prec,SMALLINT,Precision (# of decimal positions) associated with the column pmra_err,,
+mesPM,pmra_prec,SMALLINT,Precision (# of decimal positions) associated with the column pmra,,
+mesRot,bibcode,CHAR,measurement bibcode,,meta.bib.bibcode
+mesRot,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesRot,nbmes,SMALLINT,Number of measurements,,meta.number
+mesRot,oidref,BIGINT,Object internal identifier,,
+mesRot,qual,CHAR,Quality,,code.qual
+mesRot,upvsini,CHAR,Upper value of Vsini,,meta.code
+mesRot,vsini,REAL,V sini,km.s-1,phys.veloc.rotat
+mesRot,vsini_err,REAL,error,,stat.error
+mesRot,vsini_err_prec,SMALLINT,Precision (# of decimal positions) associated with the column vsini_err,,
+mesRot,vsini_prec,SMALLINT,Precision (# of decimal positions) associated with the column vsini,,
+mesSpT,bibcode,CHAR,measurement bibcode,,meta.bib.bibcode
+mesSpT,dispsystem,CHAR,dispersive system,,meta.id;instr
+mesSpT,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesSpT,mssnote,CHAR,mss notes,,meta.note
+mesSpT,oidref,BIGINT,Object internal identifier,,
+mesSpT,sptype,CHAR,MK/MSS spectral type,,src.spType
+mesVar,bibcode,CHAR,measurement bibcode,,meta.bib.bibcode
+mesVar,epoch,DOUBLE,Epoch of maximum or minimum,day,time.epoch
+mesVar,epoch_prec,SMALLINT,Precision (# of decimal positions) associated with the column epoch,,
+mesVar,lowVmax,CHAR,Upper limit flag for Vmax,,meta.code.error
+mesVar,magtyp,CHAR,Magnitude type,,meta.id;phot
+mesVar,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesVar,oidref,BIGINT,Object internal identifier,,
+mesVar,period,DOUBLE,Period,day,time.period
+mesVar,period_prec,SMALLINT,Precision (# of decimal positions) associated with the column period,,
+mesVar,r_epoch,CHAR,Uncertainty on epoch (:),,meta.code.error
+mesVar,r_period,CHAR,Uncertainty flag on period (:),,meta.code.error
+mesVar,r_raisingTime,CHAR,Uncertainty flag on raising time,,meta.code.error
+mesVar,r_vmax,CHAR,Uncertainty flag,,meta.code.error
+mesVar,r_vmin,CHAR,Uncertainty flag for Vmin,,meta.code.error
+mesVar,raisingTime,REAL,Raising time for all other variable types,,time.interval
+mesVar,raisingTime_prec,SMALLINT,Precision (# of decimal positions) associated with the column raisingTime,,
+mesVar,uppVmin,CHAR,Lower limit flag for Vmin,,meta.code
+mesVar,upperiod,CHAR,Lower limit flag for the period,,meta.code
+mesVar,vartyp,CHAR,Type of variability,,meta.code;src.var
+mesVar,vmax,REAL,Maximum of brightness,mag,phot.mag
+mesVar,vmax_prec,SMALLINT,Precision (# of decimal positions) associated with the column vmax,,
+mesVar,vmin,REAL,Minimum of brightness,mag,phot.mag
+mesVar,vmin_prec,SMALLINT,Precision (# of decimal positions) associated with the column vmin,,
+mesVelocities,bibcode,CHAR,measurement bibcode,,meta.bib.bibcode
+mesVelocities,d,CHAR,'D' if the resolution is a conversion from the dispersion,,meta.code
+mesVelocities,meanError,REAL,sigma(Value),,stat.error
+mesVelocities,meanError_prec,SMALLINT,Precision (# of decimal positions) associated with the column meanError,,
+mesVelocities,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesVelocities,nature,CHAR,nature of the measurement,,meta.code;spect.dopplerVeloc
+mesVelocities,nbmes,SMALLINT,Number of measurements,,meta.number
+mesVelocities,obsdate,DOUBLE,Observation date,,time.epoch
+mesVelocities,obsdate_prec,SMALLINT,Precision (# of decimal positions) associated with the column obsdate,,
+mesVelocities,oidref,BIGINT,Object internal identifier,,
+mesVelocities,origin,CHAR,Origin of the radial velocity,,meta.note
+mesVelocities,qual,CHAR,Quality,,meta.code.qual
+mesVelocities,quality,CHAR,Quality,,meta.code.qual
+mesVelocities,remark,CHAR,colon is uncertain question mark is questionable,,meta.note
+mesVelocities,remarks,CHAR,Remarks,,meta.note
+mesVelocities,resolution,INTEGER,Resolution,,spect.resolution
+mesVelocities,velType,CHAR,"velocity type (v, z or cz)",,meta.code;spect.dopplerVeloc
+mesVelocities,velValue,DOUBLE,Velocity,,spect.dopplerVeloc
+mesVelocities,velValue_prec,SMALLINT,Precision (# of decimal positions) associated with the column velValue,,
+mesVelocities,wdomain,CHAR,"Wavelength domain (Rad,mm,IR,Opt,UV,XRay,Gam)",,em.wl.central;spect.dopplerVeloc
+mesXmm,mespos,SMALLINT,Position of a measurement in a list of measurements,,
+mesXmm,obsid,CHAR,Observation identifier,,meta.id;meta.main
+mesXmm,oidref,BIGINT,Object internal identifier,,
+otypedef,otype,VARCHAR,Object type,,src.class
+otypedef,comment,UNICODECHAR,Additional comment,,
+otypedef,description,UNICODECHAR,"Object type, full description string",,src.class
+otypedef,is_candidate,SMALLINT,True if the object type is a candidate (non-confirmed),,
+otypedef,label,VARCHAR,"Object type, compact label string",,src.class
+otypedef,otype_longname,UNICODECHAR,"(DEPRECATED) Object type, full description string",,src.class
+otypedef,otype_shortname,VARCHAR,"(DEPRECATED) Object type, short name",,src.class
+otypedef,path,VARCHAR,Otype path in the hierarchical classification,,
+otypes,oidref,BIGINT,Object internal identifier,,
+otypes,origin,VARCHAR(30),explanation of origin of this type,,
+otypes,otype,VARCHAR,Object type,,src.class
+otypes,otype_txt,VARCHAR(10),Object type,,src.class
+ref,abstract,UNICODECHAR,(revisited) Abstract of published paper,,meta.record
+ref,bibcode,CHAR,Bibcode,,meta.bib.bibcode
+ref,doi,VARCHAR,DOI designation,,meta.code;meta.bib
+ref,journal,VARCHAR,Abbreviation for the journal,,meta.bib.journal
+ref,last_page,INTEGER,Last page number,,meta.bib.page
+ref,nbobject,INTEGER,Number of objects studied in,,meta.number
+ref,oidbib,BIGINT,Bibcode internal identifier,,meta.record;meta.bib
+ref,page,INTEGER,page number,,meta.bib.page
+ref,title,UNICODECHAR,Title,,meta.title
+ref,volume,INTEGER,volume number,,meta.bib.volume
+ref,year,SMALLINT,Publication year,,meta.note;meta.bib
