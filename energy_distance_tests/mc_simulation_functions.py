@@ -588,8 +588,10 @@ xlabels_log10 = {
 titles = {
     'NEA_pl_masse': 'a',
     'NEA_pl_rade': 'b',
-    "NEA_pl_sma": 'c',
-    'NEA_pl_period': 'd',
+    #"NEA_pl_sma": 'c',
+    #'NEA_pl_period': 'd',
+    "NEA_pl_sma": 'd', # [11/03/2026]
+    'NEA_pl_period': 'c', # [11/03/2026]
     "NEA_pl_e": "e",
     "NEA_pl_i": "f",
 }
@@ -667,7 +669,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         v = [Size.Fixed(0.7), Size.Fixed(3.)]
 
         # Histogram of the observed (perturbed) energy distance, lines for the mean and the observed energy distance
-        fig1 = plt.figure(figsize = (figsize_x, figsize_y), dpi=300, tight_layout=True)
+        fig1 = plt.figure(figsize = (figsize_x, figsize_y), dpi=300)#, tight_layout=True) # tight_layout does not work on Dell laptop (slightly different env?) [08/04/2026]
         divider1 = Divider(fig1, (0, 0, 1, 1), h, v, aspect=False)
         ax1 = fig1.add_axes(divider1.get_position(),
                   axes_locator=divider1.new_locator(nx=1, ny=1))
@@ -685,7 +687,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         plt.close(fig1)
 
         # Histogram of the null (perturbed pooled) energy distance, lines for the mean null and the observed (perturbed) energy distances
-        fig2 = plt.figure(figsize = (figsize_x, figsize_y), dpi=300, tight_layout=True)
+        fig2 = plt.figure(figsize = (figsize_x, figsize_y), dpi=300)#, tight_layout=True)
         divider2 = Divider(fig2, (0, 0, 1, 1), h, v, aspect=False)
         ax2 = fig2.add_axes(divider2.get_position(),
                   axes_locator=divider2.new_locator(nx=1, ny=1))        
@@ -715,7 +717,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         # TODO: consider saving the confidence bands
 
         # Initialise the figure
-        fig3 = plt.figure(figsize=(figsize_x, figsize_y), dpi=300, tight_layout=True)
+        fig3 = plt.figure(figsize=(figsize_x, figsize_y), dpi=300)#, tight_layout=True)
         divider3 = Divider(fig3, (0, 0, 1, 1), h, v, aspect=False)
         ax3 = fig3.add_axes(divider3.get_position(),
                   axes_locator=divider3.new_locator(nx=1, ny=1))
@@ -747,7 +749,9 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
 
         # Format axes labels
         plt.xlabel(xlabels[col])
-        if col == "NEA_pl_masse" or col == "NEA_pl_sma" or col == "NEA_st_age":
+        #if col == "NEA_pl_masse" or col == "NEA_pl_sma" or col == "NEA_st_age":
+        #    plt.ylabel("Cumulative probability")
+        if col == "NEA_pl_masse" or col == "NEA_pl_period" or col == "NEA_st_age":
             plt.ylabel("Cumulative probability")
         else:
             plt.ylabel("")
@@ -841,7 +845,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         y_step_edges, y_step_upper = make_step(bin_edges, y_upper_hist)
 
         # Initialize figure
-        fig4 = plt.figure(figsize=(figsize_x, figsize_y), dpi=300, tight_layout=True)
+        fig4 = plt.figure(figsize=(figsize_x, figsize_y), dpi=300)#, tight_layout=True)
         divider4 = Divider(fig4, (0, 0, 1, 1), h, v, aspect=False)
         ax4 = fig4.add_axes(divider4.get_position(),
                   axes_locator=divider4.new_locator(nx=1, ny=1))
@@ -917,8 +921,10 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
 
         # Rest of your formatting code remains the same...
         plt.xlabel(xlabels[col])
-        if col == "NEA_pl_masse" or col == "NEA_pl_sma" or col == "NEA_st_age":
-            plt.ylabel("Probability density") # [24/10/2025]
+        #if col == "NEA_pl_masse" or col == "NEA_pl_sma" or col == "NEA_st_age":
+        #    plt.ylabel("Probability density") # [24/10/2025]
+        if col == "NEA_pl_masse" or col == "NEA_pl_period" or col == "NEA_st_age":
+            plt.ylabel("Probability density") # [11/03/2026]
         else:
             plt.ylabel("")
         plt.ylim(bottom=0)
@@ -926,8 +932,8 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
 
         # Annotate with the number of planets in each subsample, bottom right [05/09/2025]
         if col == "NEA_pl_masse":
-            plt.text(0.02, 0.98, r"$N_{\rm low} = $" + f"{len(x)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#061727', fontsize=14)
-            plt.text(0.02, 0.90, r"$N_{\rm high} = $" + f"{len(y)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#740937', fontsize=14)
+            plt.text(0.02, 0.98, r"$N_{\rm low} = $" + f"{len(x)}", transform=plt.gca().transAxes, ha='left', va='top', color='#061727', fontsize=14)
+            plt.text(0.02, 0.90, r"$N_{\rm high} = $" + f"{len(y)}", transform=plt.gca().transAxes, ha='left', va='top', color='#740937', fontsize=14)
             # Moved from lower right to upper left on 17/02/2026
         else:
             plt.text(0.98, 0.98, f"{len(x)}", transform=plt.gca().transAxes, ha='right', va='top', color='#061727', fontsize=14)

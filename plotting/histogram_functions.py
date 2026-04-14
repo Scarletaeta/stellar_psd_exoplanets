@@ -163,10 +163,23 @@ def get_bin_width(param, df, method='residuals', verbose=False):
     Returns:
     bin_width: the bin width.
     """
+
     if not isinstance(df, pd.DataFrame):
         raise TypeError("df must be a pandas DataFrame")
 
-    if method == 'scotts':
+    if param == 'log_NEA_st_age' or param == 'NEA_st_age': # [09/04/2026]
+        age1 = df['NEA_st_age'] + df['NEA_st_ageerr1'] # +ve (or NaN)
+        age2 = df['NEA_st_age'] + df['NEA_st_ageerr2'] # -ve (or NaN)
+        age_diff = age1 - age2
+        if param == 'log_NEA_st_age':
+            log_age_diff = np.log10(age1) - np.log10(age2)
+            bin_width = np.nanmedian(log_age_diff) 
+        elif param == 'NEA_st_age':
+            age_diff = age1 - age2
+            bin_width = np.nanmedian(age_diff)
+
+    #if method == 'scotts':
+    elif method == 'scotts':
         bin_width = scotts_formula(np.nanstd(df[param]), len(df[param].dropna()))
 
     elif method == 'residuals':
@@ -176,9 +189,17 @@ def get_bin_width(param, df, method='residuals', verbose=False):
             raise ValueError(f"Column '{col}' not found in DataFrame")
         
         bin_width = np.nanstd(df[str(col)])
+    
+    elif method == 'errors':
+        val1 = df[param] + df[f"{param}err1"] # +ve error (or NaN)
+        val2 = df[param] + df[f"{param}err2"] # -ve error (or NaN)
+        val_diff = val1 - val2
+        #bin_width = np.nanstd(val_diff)
+        # Set the bin width as the median of the error differences
+        bin_width = np.nanmedian(val_diff)
 
     else:
-        raise ValueError("method must be 'scotts' or 'residuals'.")
+        raise ValueError("method must be 'scotts', 'residuals', or 'errors'.")
     
     if verbose:
         print(f'Bin width for {param} via method {method}: {bin_width}')
@@ -216,7 +237,7 @@ def st_param_plot_bin_widths(df, param_cols=None, method='all', verbose=False ):
             raise ValueError("method must be 'all', 'residuals', or 'scotts'.")
 
     # I don't have residuals for NEA_st_feh, so I have to use Scotts:
-    bin_widths["NEA_st_feh"] = get_bin_width(col, df, method='scotts', verbose=verbose)
+    #bin_widths["NEA_st_feh"] = get_bin_width(col, df, method='scotts', verbose=verbose)
     
     # The implementation of Scotts does not take the fact that the subsamples are different sizes into account, but idc
 

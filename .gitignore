@@ -2,7 +2,7 @@ passwords/*
 .vscode
 .ipynb_checkpoints/
 __pycache__/
-testing/
+testing/*
 #.gitignore2.txt
 .DS_Store
 sephi-new.yml
@@ -83,6 +83,10 @@ preprocessing/.DS_Store
 preprocessing/gaia_dr3_data.h5
 preprocessing/gdr3_all_source_ids.csv
 preprocessing/gdr3_all_source_ids.vot
+
+resampling/__pycache__/
+resampling/.ipynb_checkpoints
+resampling/.DS_Store
 
 #results/*
 # Has folders in folders...

@@ -127,7 +127,7 @@ def stats_results(param_name, param_low_psd, param_amb_psd, param_high_psd, type
     # If there are low and high psd samples, perform KS and AD tests:
     if no_low_psd != 0 and no_high_psd != 0:
         # Statistical tests between low and high PSD populations:
-        ks_test = ks(param_low_psd, param_high_psd, nan_policy='omit') # gives a 'statistic', and pvalue. Added 'omit' on 12/03/2025 to avoid returning NaN when NaNs present in sample
+        ks_test = ks(param_low_psd, param_high_psd)#, nan_policy='omit') # gives a 'statistic', and pvalue. Added 'omit' on 12/03/2025 to avoid returning NaN when NaNs present in sample
         ad_test = ad(samples=[param_low_psd, param_high_psd]) # returns statistic, critical values (array), and p-value
     
     # If there are no low psd samples, or no high psd samples, we cannot perform the tests. Set the tests to None:
