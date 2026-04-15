@@ -91,6 +91,12 @@ resampling/.DS_Store
 #results/*
 # Has folders in folders...
 
+resampling/tests
+
+energy_distance_tests/sensitivity_tests/__pycache__/
+energy_distance_tests/sensitivity_tests/.ipynb_checkpoints/
+energy_distance_tests/sensitivity_tests/.DS_Store
+
 
 
 

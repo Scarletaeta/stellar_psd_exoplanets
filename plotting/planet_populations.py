@@ -170,3 +170,16 @@ def classify_planets(df, definitions, mp_or_rp='both', p_or_a='both',
         r.update({"fraction": frac, "fracerr1": frac_plus, "fracerr2": frac_minus})
 
     return results
+
+
+def pl_per_diff(df1, df2, planet_definitions):
+    planets = list(planet_definitions.keys())
+    per_diffs_dict = {}
+    for planet in planets:
+        n_pl1 = df1.loc[planet, 'count']
+        n_pl2 = df2.loc[planet, 'count']
+        #per_diff = np.abs(n_pl2 - n_pl1) / (0.5 * (n_pl1 + n_pl2))
+        per_diff = np.abs(n_pl2 - n_pl1) / (n_pl1 + n_pl2)
+        per_diffs_dict[planet] = per_diff
+        # TODO: differentiate to get errors [15/06/2026]
+    return per_diffs_dict
