@@ -3,8 +3,9 @@ import numpy as np
 
 # TODO: check all of this as some planets seem to be counted twice [05/11/2025]
 
-def classify_planets(df, definitions, mp_or_rp='both', p_or_a='both',
-                     mp_col='NEA_pl_masse', rp_col='NEA_pl_rade',
+def classify_planets(df, definitions, mp_or_rp='both', p_or_a='both', 
+                     e=None, e_col= 'NEA_pl_e',
+                     mp_col='NEA_pl_masse', rp_col='NEA_pl_rade', 
                      p_col='NEA_pl_period', a_col='NEA_pl_sma'):
     """
     Classify planets according to definitions and return counts + fractions (+/- errors).
@@ -133,6 +134,11 @@ def classify_planets(df, definitions, mp_or_rp='both', p_or_a='both',
             mask    &= ( build_mask(bounds['period'], p_col) | build_mask(bounds['sma'], a_col) )
             mask_hi &= ( build_mask(bounds['period'], p_col, 'max') | build_mask(bounds['sma'], a_col, 'max') )
             mask_lo &= ( build_mask(bounds['period'], p_col, 'min') | build_mask(bounds['sma'], a_col, 'min') )
+
+        if e in ['e'] and 'e' in bounds:
+            mask   &= build_mask(bounds['e'], e_col)
+            mask_hi &= build_mask(bounds['e'], e_col, 'max')
+            mask_lo &= build_mask(bounds['e'], e_col, 'min')
 
         # counts
         n_central = mask.sum()
