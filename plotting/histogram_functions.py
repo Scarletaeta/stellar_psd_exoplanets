@@ -9,26 +9,7 @@ import matplotlib.pyplot as plt
 #%matplotlib inline
 from plotting.stats_analysis import general_results, stats_results
 
-plt.rcParams.update({
-    #'text.usetex': True, # Messes up because I do not have TeX installed
-    # Use A&A font
-    #'font.family': 'serif', 'font.serif': ['Times New Roman'],
-    'font.size': 12, 'axes.labelsize': 14, 'axes.titlesize': 14, 'xtick.labelsize': 14, 'ytick.labelsize': 14,
-                     'legend.fontsize': 12, 'figure.titlesize': 14, 
-                     'axes.facecolor': 'lightgrey',
-                     'axes.grid': True, 'axes.axisbelow': True, # Put grid behind data
-                     'lines.linewidth': 1.2, 'lines.markersize': 8, # Sets marker size for scatter plots but also possibly line plots
-                    'lines.markeredgecolor': 'none',
-                    'image.cmap': 'inferno_r', # default colormap
-                    'xtick.direction': 'in', 'ytick.direction': 'in',
-                    'xtick.major.size': 7, 'ytick.major.size':7, #default 3.5
-                    'xtick.minor.size': 3, 'ytick.minor.size':3, #default 2
-                    #'patch.edgecolor': 'none', 'patch.force_edgecolor': False, 
-                    #'scatter.edgecolors': 'none', #edgecolors
-                    #'scatter.s': 8, # default size
-                     #'lines.linestyle': 'dashed', # does not work with rcParams (copilot comment: use plt.plot() instead)
-                     #'lines.color': 'r',
-                     })
+plt.style.use('~/stellar_psd_exoplanets/plotting/plot_format.mplstyle')
 
 
 #### Universal params:

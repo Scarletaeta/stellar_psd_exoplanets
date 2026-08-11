@@ -13,10 +13,7 @@ import seaborn as sns
 from preprocessing.analyse_errs import err_x_div_x_plus_y, ratio_err
 
 # Set some global plotting parameters
-plt.rcParams.update({'font.size': 12, 'axes.labelsize': 14, 'axes.titlesize': 14, 'xtick.labelsize': 14, 'ytick.labelsize': 14,
-                     'legend.fontsize': 14, 'figure.titlesize': 14, 
-                     'axes.facecolor': 'lightgrey',
-                     'axes.grid': True, 'axes.axisbelow': True,})
+plt.style.use('~/stellar_psd_exoplanets/plotting/plot_format.mplstyle')
 
 # Dictionary for planetary definitions (not used yet [11/07/2025])
 planet_definitions = { # mass [M_Earth], radius [R_Earth], period [days]

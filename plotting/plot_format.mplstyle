@@ -8,8 +8,8 @@ legend.fontsize: 12
 figure.titlesize: 14
 
 # === AXES SETTINGS ===
-axes.facecolor: lightgrey
-axes.grid: True
+#axes.facecolor: lightgrey
+#axes.grid: True
 axes.axisbelow: True
 
 # === LINE SETTINGS ===

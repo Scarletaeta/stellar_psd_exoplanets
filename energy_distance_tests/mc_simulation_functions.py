@@ -16,27 +16,9 @@ sys.path.append('..')
 
 from plotting.cuts import separate_psds_v2
 
-plt.rcParams.update({
-    #'text.usetex': True, # Messes up because I do not have TeX installed
-    # Use A&A font
-    #'font.family': 'serif', 'font.serif': ['Times New Roman'],
-    'font.size': 12, 'axes.labelsize': 14, 'axes.titlesize': 14, 'xtick.labelsize': 14, 'ytick.labelsize': 14,
-                     'legend.fontsize': 10, 'figure.titlesize': 14, 
-                     'axes.facecolor': 'lightgrey',
-                     'axes.grid': True, 'axes.axisbelow': True, # Put grid behind data
-                     'lines.linewidth': 1.2, 
-                     'lines.markersize': 8, # Sets marker size for scatter plots but also possibly line plots
-                    'lines.markeredgecolor': 'none',
-                    'image.cmap': 'inferno_r', # default colormap
-                    'xtick.direction': 'in', 'ytick.direction': 'in',
-                    'xtick.major.size': 7, 'ytick.major.size':7, #default 3.5
-                    'xtick.minor.size': 3, 'ytick.minor.size':3, #default 2
-                    #'patch.edgecolor': 'none', 'patch.force_edgecolor': False, 
-                    'scatter.edgecolors': 'none', #edgecolors
-                    #'scatter.s': 8, # default size
-                     #'lines.linestyle': 'dashed', # does not work with rcParams (copilot comment: use plt.plot() instead)
-                     #'lines.color': 'r',
-                     })
+plt.style.use('~/stellar_psd_exoplanets/plotting/plot_format.mplstyle')
+from plotting.plot_config import xlabels_log10, xlabels_non_log
+
 
 
 def energy_distance(x, y):
@@ -553,37 +535,6 @@ def hist_confidence_bands(data, grid, alpha=0.05, return_hist=1000):
 
 figsize_x = 4 # [15/09/2025]
 figsize_y = 4
-
-
-xlabels_non_log = {
-    'NEA_pl_masse': r'$m_p \, [M_\oplus]$',
-    'NEA_pl_rade': r'$r_p \, [R_\oplus]$',
-    "NEA_pl_sma": r"$a_p \, {\rm [AU]}$",
-    'NEA_pl_period': r'$P \, [{\rm days}]$',
-    "NEA_pl_e": r"$e$",
-    "NEA_pl_i": "Inclination [deg]",
-    "NEA_pl_ratror": "Planet radius / Stellar radius",
-    "NEA_pl_trueobliq": "Obliquity [deg]",
-    'NEA_pl_insol': r'${\rm Insolation} [S_\oplus$]',
-    "NEA_pl_teq": "Equilibrium temperature [K]",
-    "NEA_pl_dens": r"Density [g cm$^{3}$]",
-    "NEA_st_age": "Stellar age [Gyr]",
-}
-
-xlabels_log10 = {
-    'NEA_pl_masse': r'$\log m_p \, [M_\oplus]$',
-    'NEA_pl_rade': r'$\log r_p \, [R_\oplus]$',
-    "NEA_pl_sma": r"$\log a_p \, [{\rm AU}]$",
-    'NEA_pl_period': r'$\log P \, [{\rm days}]$',
-    "NEA_pl_e": r"$e$",
-    "NEA_pl_i": "Inclination [deg]",
-    "NEA_pl_ratror": "Planet radius / Stellar radius",
-    "NEA_pl_trueobliq": "Obliquity [deg]",
-    'NEA_pl_insol': r'Insolation [S$_\oplus$]',
-    "NEA_pl_teq": "Equilibrium temperature [K]",
-    "NEA_pl_dens": r"Density [g/cm$^{3}$]",
-    "NEA_st_age": r"Stellar age [Gyr]",
-}
 
 titles = {
     'NEA_pl_masse': 'a',

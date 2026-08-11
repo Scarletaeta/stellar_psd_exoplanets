@@ -73,3 +73,61 @@ xlabels_log10 = {
     "NEA_pl_teq": "Equilibrium temperature [K]",
     "NEA_pl_dens": r"Density [g/cm$^{3}$]",
 }
+
+
+##### From generating_subsamples.ipynb
+
+solar_system = {
+    # Name: {period [days], sma [AU], mass [M_E], radius [R_E], ha, va},
+    # volumetric mean mass, volumetric mean radius
+    #'Mercury': [(88, 0.055), 'center'],
+    'Venus': {'period': 225, 'sma': 0.723, 'mass': 0.815, 'radius': 0.959, 'ha': 'right', 'va': 'top'},
+    'Earth': {'period': 365, 'sma': 1, 'mass': 1, 'radius': 1, 'ha':'left', 'va':'bottom'},
+    'Mars': {'period': 687, 'sma': 1.524, 'mass':0.107, 'radius': 0.532, 'ha':'left', 'va':'bottom'},
+    'Jupiter': {'period': 4333, 'sma': 5.204, 'mass':317.8, 'radius': 10.973, 'ha':'left', 'va': 'bottom'},
+    'Saturn': {'period': 10759, 'sma': 9.573, 'mass':95.2, 'radius': 9.140, 'ha':'left', 'va': 'top'},
+    }
+
+# solar_system_extended as solar_system but add Mercury, Uranus, and Neptune
+solar_system_extended = dict(solar_system, 
+    Mercury={'period': 88, 'sma': 0.055, 'mass':0.055, 'radius':0.38, 'ha': 'left', 'va': 'bottom'},
+    Uranus={'period':30687, 'sma':19.19, 'mass':14.54, 'radius':4.007, 'ha':'right', 'va': 'top'},
+    Neptune={'period': 60190, 'sma':30.07, 'mass':17.15, 'radius':3.883, 'ha':'left', 'va': 'bottom'} )
+
+xlabels = {
+    # For HR diagrams etc (non-log)
+    "st_lum": r"$L_*$ [L$_\odot$]",
+    "st_teff": r"$T_{\rm eff}$ [K]",
+    
+    # For CDFs and hists (logged)
+    "st_logg": r"$\log g \ [\rm dex]$",
+    "log_st_mass": r"$\log M_* \ [M_{\odot}]$",
+    "log_st_teff": r"$\log T_{\rm eff} \ [\rm K]$",
+    "log_st_lum": r"$\log L_* \ [L_{\odot}]$",
+    "st_mh": "[M/H]",
+    "st_feh": "[Fe/H]",
+    #"NEA_st_feh": r"$[Fe/H]$ \, [\rm dex]",
+    "log_distance": r"$\log d \ [\rm pc]$",
+
+    # For planet population plots (non-log)
+    'NEA_pl_period': r'Period [days]',
+    'NEA_pl_masse': r'Mass [M$_\oplus$]',
+    'NEA_pl_rade': r'Radius [R$_\oplus$]',
+    'NEA_pl_insol': r'Insolation [S$_\oplus$]',
+    'NEA_pl_sma': r'Semi-major axis [AU]',
+
+    # For CDFs and histograms (logged)
+    "log_NEA_pl_masse": r"$\log m_{\rm p} \ [M_{\oplus}]$",
+    "log_NEA_pl_rade": r"$\log r_{\rm p} \ [R_{\oplus}]$",
+    "log_NEA_pl_sma": r"$\log a_{\rm p} \ [\rm AU]$",
+    "log_NEA_pl_period": r"$\log P \ [\rm days]$",
+    "NEA_pl_e": r"$e$",
+    "log_NEA_pl_i": r"$\log i_{\rm p} \ [\rm deg]$",
+    "NEA_pl_i": r"$i_{\rm p} \, [\rm deg]$",
+    "NEA_pl_ratror": r"$r_{\rm p}/R_*$",
+    "log_NEA_pl_trueobliq": r"$\log \theta_{\rm p} \, [\rm deg]$",
+    "NEA_pl_trueobliq": r"$\theta_{\rm p} \, [\rm deg]$",
+    "log_NEA_pl_insol": r"$\log S_{\rm p} \, [\rm erg \, s^{-1} \, cm^{-2}]$",
+    "log_NEA_pl_teq": r"$\log T_{\rm eq} \, [\rm K]$",
+    "log_NEA_pl_dens": r"$\log \rho_{\rm p} \, [\rm g cm^{-3}]$",
+    }
