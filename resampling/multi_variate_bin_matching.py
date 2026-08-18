@@ -203,3 +203,37 @@ def collate_results(low_psd_resample_idx, amb_psd_resample_idx, high_psd_resampl
     results["high_idx"] = high_psd_resample_idx
     
     return results
+
+
+def collate_pl_results(df, low_psd_resample_idx, amb_psd_resample_idx, high_psd_resample_idx ):
+
+    # Compile results into a dictionary:
+    headings = ["ks_p_val", "ad_p_val"]
+    new_headings = ["ks", "ad"]
+    params = ['log_NEA_pl_rade', 'log_NEA_pl_masse', 'log_NEA_pl_period', 'log_NEA_pl_sma', 'NEA_pl_e', 'NEA_pl_trueobliq']
+    
+    results = {}
+
+    # Statistical results:
+    stats = stats_tests_all_properties(df, low_psd_resample_idx, amb_psd_resample_idx, high_psd_resample_idx, type='planet', params=params)
+
+    for p in params:
+        for i in range(len(headings)):
+            key_name = f"{p}_{new_headings[i]}"
+            results[key_name] = stats.loc[headings[i], p]
+    
+    # Weights as 1 for each param
+    weights = {f"{p}_{new_headings[i]}": 1 for p in params for i in range(len(headings))}
+
+    results["collated_ks"] = sum([results[key] * weights[key] for key in results if key in weights])
+    results["collated_ad"] = sum([results[key] * weights[key] for key in results if key in weights])
+
+    results["no_low"] = len(low_psd_resample_idx)
+    results["no_amb"] = len(amb_psd_resample_idx)
+    results["no_high"] = len(high_psd_resample_idx)
+    
+    results["low_idx"] = low_psd_resample_idx
+    results["amb_idx"] = amb_psd_resample_idx
+    results["high_idx"] = high_psd_resample_idx
+    
+    return results

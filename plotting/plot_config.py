@@ -77,33 +77,16 @@ xlabels_log10 = {
 
 ##### From generating_subsamples.ipynb
 
-solar_system = {
-    # Name: {period [days], sma [AU], mass [M_E], radius [R_E], ha, va},
-    # volumetric mean mass, volumetric mean radius
-    #'Mercury': [(88, 0.055), 'center'],
-    'Venus': {'period': 225, 'sma': 0.723, 'mass': 0.815, 'radius': 0.959, 'ha': 'right', 'va': 'top'},
-    'Earth': {'period': 365, 'sma': 1, 'mass': 1, 'radius': 1, 'ha':'left', 'va':'bottom'},
-    'Mars': {'period': 687, 'sma': 1.524, 'mass':0.107, 'radius': 0.532, 'ha':'left', 'va':'bottom'},
-    'Jupiter': {'period': 4333, 'sma': 5.204, 'mass':317.8, 'radius': 10.973, 'ha':'left', 'va': 'bottom'},
-    'Saturn': {'period': 10759, 'sma': 9.573, 'mass':95.2, 'radius': 9.140, 'ha':'left', 'va': 'top'},
-    }
-
-# solar_system_extended as solar_system but add Mercury, Uranus, and Neptune
-solar_system_extended = dict(solar_system, 
-    Mercury={'period': 88, 'sma': 0.055, 'mass':0.055, 'radius':0.38, 'ha': 'left', 'va': 'bottom'},
-    Uranus={'period':30687, 'sma':19.19, 'mass':14.54, 'radius':4.007, 'ha':'right', 'va': 'top'},
-    Neptune={'period': 60190, 'sma':30.07, 'mass':17.15, 'radius':3.883, 'ha':'left', 'va': 'bottom'} )
-
 xlabels = {
     # For HR diagrams etc (non-log)
     "st_lum": r"$L_*$ [L$_\odot$]",
     "st_teff": r"$T_{\rm eff}$ [K]",
     
     # For CDFs and hists (logged)
-    "st_logg": r"$\log g \ [\rm dex]$",
-    "log_st_mass": r"$\log M_* \ [M_{\odot}]$",
-    "log_st_teff": r"$\log T_{\rm eff} \ [\rm K]$",
-    "log_st_lum": r"$\log L_* \ [L_{\odot}]$",
+    "st_logg": r"$\log{g} \ [\rm dex]$",
+    "log_st_mass": r"$\log{M_*} \ [M_{\odot}]$",
+    "log_st_teff": r"$\log{T_{\rm eff}} \ [\rm K]$",
+    "log_st_lum": r"$\log{L_*} \ [L_{\odot}]$",
     "st_mh": "[M/H]",
     "st_feh": "[Fe/H]",
     #"NEA_st_feh": r"$[Fe/H]$ \, [\rm dex]",
@@ -131,3 +114,38 @@ xlabels = {
     "log_NEA_pl_teq": r"$\log T_{\rm eq} \, [\rm K]$",
     "log_NEA_pl_dens": r"$\log \rho_{\rm p} \, [\rm g cm^{-3}]$",
     }
+
+
+solar_system = {
+    # Name: {period [days], sma [AU], mass [M_E], radius [R_E], ha, va},
+    # volumetric mean mass, volumetric mean radius
+    #'Mercury': [(88, 0.055), 'center'],
+    'Venus': {'period': 225, 'sma': 0.723, 'mass': 0.815, 'radius': 0.959, 'ha': 'right', 'va': 'top'},
+    'Earth': {'period': 365, 'sma': 1, 'mass': 1, 'radius': 1, 'ha':'left', 'va':'bottom'},
+    'Mars': {'period': 687, 'sma': 1.524, 'mass':0.107, 'radius': 0.532, 'ha':'left', 'va':'bottom'},
+    'Jupiter': {'period': 4333, 'sma': 5.204, 'mass':317.8, 'radius': 10.973, 'ha':'left', 'va': 'bottom'},
+    'Saturn': {'period': 10759, 'sma': 9.573, 'mass':95.2, 'radius': 9.140, 'ha':'left', 'va': 'top'},
+    }
+
+# solar_system_extended as solar_system but add Mercury, Uranus, and Neptune
+solar_system_extended = dict(solar_system, 
+    Mercury={'period': 88, 'sma': 0.055, 'mass':0.055, 'radius':0.38, 'ha': 'left', 'va': 'bottom'},
+    Uranus={'period':30687, 'sma':19.19, 'mass':14.54, 'radius':4.007, 'ha':'right', 'va': 'top'},
+    Neptune={'period': 60190, 'sma':30.07, 'mass':17.15, 'radius':3.883, 'ha':'left', 'va': 'bottom'} )
+
+# I have edited the planet definition smas to correspond to the period limit on the period vs sma plot [06/11/2025]
+planet_definitions = { # mass [M_Earth], radius [R_Earth], period [days], sma [AU; corresponding to period-sma plot]
+    'Rocky': {'mass': [0, 10], 'radius': [0, 3]}, # mass or radius within these bounds
+    #'Radius Valley': {'radius': [1.5, 2]}, # Fulton+2017
+    'Neptune': {'mass': [10, 50], 'radius': [3.2, 8]}, # mass or radius within these bounds
+    'Hot Neptune': {'mass': [10, 50], 'radius': [3.2, 8], 'period': [0, 10], 'sma': [0, 0.08]},
+    'Warm Neptune': {'mass': [10, 50], 'radius': [3.2, 8], 'period': [10, 200], 'sma': [0.08, 0.7]}, # original
+    
+    'Gas Giant': {'mass': [90, 20000], 'radius': [9, 42]}, 
+    'Hot Jupiter': {'mass': [90, 20000], 'radius': [9, 42], 'period': [0, 10], 'sma': [0, 0.08]}, 
+    'Warm Jupiter': {'mass': [90, 20000], 'radius': [9, 42], 'period': [10, 200], 'sma': [0.08, 0.7]}, # 10 - 200 days, Mireles+2024
+    'Cold Jupiter': {'mass': [90, 20000], 'radius': [9, 42], 'period': [200, 200000], 'sma':[0.7, 500]},
+
+    'Warm Giant': {'mass': [10, 20000], 'radius': [3.2, 42], 'period': [10, 200], 'sma':[0.08, 0.7]} 
+    #'Warm Giant': {'mass': [60, 20000], 'radius': [6, 42], 'period': [20, 200], 'sma':[0.1, 0.7]} # based on rp vs period plot excess in high PSD
+}

@@ -5,6 +5,7 @@ from scipy.stats import ks_2samp as ks
 from scipy.stats import anderson_ksamp as ad
 from scipy import stats
 from math import sqrt
+import warnings
 
 from preprocessing.analyse_errs import err_x_div_x_plus_y, ratio_err
 
@@ -99,6 +100,10 @@ def check_p_val(p_val, type="planet", p_null=0.05):
 #(lambda f,x: f[x] if (f is not None) else x)(None, low_psd_st_loc) 
 
 
+## For UserWarning
+def fxnUw():
+    warnings.warn("UserWarning arose", UserWarning)
+
 # Function to perform KS amd AD tests, and compare the p-values to the null hypothesis:
 #headings = ["mean", "median", "min_val", "max_val", "no_non-na", "no_low_psd", "no_amb_psd", "no_high_psd", "ks_stat", "ks_p_val", "ad_stat", "ad_p_val", "ks_check", "ad_check"]
 headings = ["no_low_psd", "no_amb_psd", "no_high_psd", "ks_stat", "ks_p_val", "ad_stat", "ad_p_val", "ks_check", "ad_check"]
@@ -126,11 +131,14 @@ def stats_results(param_name, param_low_psd, param_amb_psd, param_high_psd, type
 
     # If there are low and high psd samples, perform KS and AD tests:
     if no_low_psd != 0 and no_high_psd != 0:
-        # Statistical tests between low and high PSD populations:
-        ks_test = ks(param_low_psd, param_high_psd, nan_policy='omit') # gives a 'statistic', and pvalue. Added 'omit' on 12/03/2025 to avoid returning NaN when NaNs present in sample
-        # NOTE: nan_policy='omit' needed on Mac but not on Dell. Probaby differences in scipy versions?
-        ad_test = ad(samples=[param_low_psd, param_high_psd]) # returns statistic, critical values (array), and p-value
-    
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            fxnUw()
+            # Statistical tests between low and high PSD populations:
+            ks_test = ks(param_low_psd, param_high_psd, nan_policy='omit') # gives a 'statistic', and pvalue. Added 'omit' on 12/03/2025 to avoid returning NaN when NaNs present in sample
+            # NOTE: nan_policy='omit' needed on Mac but not on Dell. Probaby differences in scipy versions?
+            ad_test = ad(samples=[param_low_psd, param_high_psd]) # returns statistic, critical values (array), and p-value
+        
     # If there are no low psd samples, or no high psd samples, we cannot perform the tests. Set the tests to None:
     else:
         ks_test = (np.nan, np.nan)
@@ -306,3 +314,12 @@ def consistency_check(x, dx, y, dy, level=3, verbose=False):
     return df
 
 #def all_con_checks():
+
+# For pKS < 0.05, make strings 'p_{\rm KS} < 0.05'. For pKS >= 0.05, 'p_{\rm KS} = {value:.2f}'.
+# same for pAD
+def format_p_value(p, test_type='KS'):
+    if p <= 0.05:
+        return f"$p_{{\\rm {test_type}}}$ < 0.05"
+    else:
+        return f"$p_{{\\rm {test_type}}}$ > 0.05"
+
