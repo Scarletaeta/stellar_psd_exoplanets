@@ -274,6 +274,12 @@ catalogues = {"NEA_": "NEA",
             "gdr3_gspphot_":"GSP-Phot", 
             "gdr3_gspspec_":"GSP-Spec",
             "gdr3_flame_": "FLAME",
+            "gedr3_": "B.Jones+21",
+            "gdr2_": "B.Jones+18",
+            "simbad_mD_": "SIMBAD",
+            "simbad_rvz_": "SIMBAD",
+            "CKS_": "CKSI",
+            "gdr3_": "GDR3",
             }
 
 # And the same for the stellar parameter names
@@ -308,7 +314,6 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
         diffs_stats = {}
 
         # Loop over the catalogues, but avoid repeating the same pair
-        #for cat1 in catalogues:
         for i in range(len(catalogues)):
             cat1 = catalogues[i]
             #print("cat1:", cat1)
@@ -332,6 +337,7 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
                 cat1_err2 = np.nan
 
             for j in range(i+1, len(catalogues)):
+            #for j in range(len(catalogues)): # do duplicate
                 cat2 = catalogues[j]
                 if cat1 == cat2:
                     continue
@@ -385,19 +391,8 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
                 
                 else:
                     diff = df[col1] - df[col2]
-                    if verbose:
-                        print("df[cat1_err1]:", df[cat1_err1])
-                        print("df[cat1_err2]:", df[cat1_err2])
-                        print("df[cat2_err1]:", df[cat2_err1])
-                        print("df[cat2_err2]:", df[cat2_err2])
-
                     diff_err_sq = ((df[cat1_err1] + np.abs(df[cat1_err2]))**2)/4 + ((df[cat2_err1] + np.abs(df[cat2_err2]))**2)/4
-                    if verbose:
-                        print("diff_err_sq:", diff_err_sq)
-                        # Do any diff_er_sq equal zero?
-                        print("Any diff_err_sq == 0:", (diff_err_sq == 0).any())
-
-                    diff_err = np.sqrt( diff_err_sq.values )
+                    diff_err = np.sqrt( diff_err_sq.values.astype(float) ) # This was because of an error I had when including simbad distances [18/08/20260]
                     diff_over_err = diff / diff_err
                     frac_diff = 2 * diff / (df[col1] + df[col2])
 
@@ -448,7 +443,7 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
 
 
 
-#latex_cols = ["param", "cat1", "cat2", "mean_diff", "sdev_diff", "mean_diff_over_error", "sdev_diff_over_error", "mean_frac_diff", "sdev_frac_diff"]
+latex_cols = ["param", "cat1", "cat2", "mean_diff", "sdev_diff", "mean_diff_over_error", "sdev_diff_over_error", "mean_frac_diff", "sdev_frac_diff"]
 #mh_diff_stats_latex = mh_diff_stats[latex_cols].copy()
 
 # Rename param, cat1, and cat2 in line with the dictionaries

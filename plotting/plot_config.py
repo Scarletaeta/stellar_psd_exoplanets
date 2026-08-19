@@ -2,6 +2,13 @@
 def get_palette(inc_amb):
     return ['#dc267f', '#ffb000', '#648fff'] if inc_amb else ['#dc267f', '#648fff']
 
+figsize_3_1 = (16, 5)
+
+single_col_x = 8
+double_col_x = 16
+IBM_palette2 = ['#648fff', '#dc267f']
+IBM_palette3 = ['#648fff', '#ffb000', '#dc267f']
+
 # Label dictionaries
 st_labels = {
     "st_logg": "a",
@@ -47,10 +54,10 @@ xlabels = {
 }
 
 xlabels_non_log = {
-    'NEA_pl_masse': r'$m_p [M_\oplus]$',
-    'NEA_pl_rade': r'$r_p [R_\oplus]$',
+    'NEA_pl_masse': r'$m_p \, [M_\oplus]$',
+    'NEA_pl_rade': r'$r_p \, [R_\oplus]$',
     "NEA_pl_sma": r"$a_p \, [\rm AU]$",
-    'NEA_pl_period': r'P [\rm days]',
+    'NEA_pl_period': r'P \, [\rm days]',
     "NEA_pl_e": r"$e$",
     "NEA_pl_i": "Inclination [deg]",
     "NEA_pl_ratror": "Planet radius / Stellar radius",

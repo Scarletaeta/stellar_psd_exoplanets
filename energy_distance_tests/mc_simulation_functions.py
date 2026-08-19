@@ -620,7 +620,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         v = [Size.Fixed(0.7), Size.Fixed(3.)]
 
         # Histogram of the observed (perturbed) energy distance, lines for the mean and the observed energy distance
-        fig1 = plt.figure(figsize = (figsize_x, figsize_y), dpi=300)#, tight_layout=True) # tight_layout does not work on Dell laptop (slightly different env?) [08/04/2026]
+        fig1 = plt.figure(figsize = (figsize_x, figsize_y), dpi=300, layout='constrained')#, tight_layout=True) # tight_layout does not work on Dell laptop (slightly different env?) [08/04/2026]
         divider1 = Divider(fig1, (0, 0, 1, 1), h, v, aspect=False)
         ax1 = fig1.add_axes(divider1.get_position(),
                   axes_locator=divider1.new_locator(nx=1, ny=1))
@@ -638,7 +638,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         plt.close(fig1)
 
         # Histogram of the null (perturbed pooled) energy distance, lines for the mean null and the observed (perturbed) energy distances
-        fig2 = plt.figure(figsize = (figsize_x, figsize_y), dpi=300)#, tight_layout=True)
+        fig2 = plt.figure(figsize = (figsize_x, figsize_y), dpi=300, layout='constrained')#, tight_layout=True)
         divider2 = Divider(fig2, (0, 0, 1, 1), h, v, aspect=False)
         ax2 = fig2.add_axes(divider2.get_position(),
                   axes_locator=divider2.new_locator(nx=1, ny=1))        
@@ -668,7 +668,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         # TODO: consider saving the confidence bands
 
         # Initialise the figure
-        fig3 = plt.figure(figsize=(figsize_x, figsize_y), dpi=300)#, tight_layout=True)
+        fig3 = plt.figure(figsize=(figsize_x, figsize_y), dpi=300, layout='constrained')#, tight_layout=True)
         divider3 = Divider(fig3, (0, 0, 1, 1), h, v, aspect=False)
         ax3 = fig3.add_axes(divider3.get_position(),
                   axes_locator=divider3.new_locator(nx=1, ny=1))
@@ -700,9 +700,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
 
         # Format axes labels
         plt.xlabel(xlabels[col])
-        #if col == "NEA_pl_masse" or col == "NEA_pl_sma" or col == "NEA_st_age":
-        #    plt.ylabel("Cumulative probability")
-        if col == "NEA_pl_masse" or col == "NEA_pl_period" or col == "NEA_st_age":
+        if col == "NEA_pl_rade" or col == "NEA_pl_period" or col == "NEA_st_age":
             plt.ylabel("Cumulative probability")
         else:
             plt.ylabel("")
@@ -711,19 +709,14 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         #plt.xlim(axes_lims[col][0], axes_lims[col][1])
         plt.ylim(0, 1.02)
         plt.xlim(np.min(grid), np.max(grid)) # Set x-limits to the grid limits
-
-
-        # Add legend
-        #if col == "NEA_pl_masse":
-        #    plt.legend(loc='upper left') # changed from lower right [10/07/2025]
         
         # Annotate with the number of planets in each subsample, bottom right [05/09/2025]
-        if col == "NEA_pl_masse":
-            plt.text(0.98, 0.10, r"$N_{\rm low} = $" + f"{len(x)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#061727', fontsize=14)
-            plt.text(0.98, 0.02, r"$N_{\rm high} = $" + f"{len(y)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#740937', fontsize=14)
+        if col == "NEA_pl_rade":
+            plt.text(0.98, 0.12, r"$N_{\rm low} = $" + f"{len(x)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#061727', fontsize=14)
+            plt.text(0.98, 0.04, r"$N_{\rm high} = $" + f"{len(y)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#740937', fontsize=14)
         else:
-            plt.text(0.98, 0.10, f"{len(x)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#061727', fontsize=14)
-            plt.text(0.98, 0.02, f"{len(y)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#740937', fontsize=14)
+            plt.text(0.98, 0.12, f"{len(x)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#061727', fontsize=14)
+            plt.text(0.98, 0.04, f"{len(y)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#740937', fontsize=14)
 
         # If the p-values are very very small, report them as p < 0.001
         p_obs_str = f"{p_obs_str} < 0.001" if stats['p_obs'] < 0.001 else f"{p_obs_str} = {stats['p_obs']:.{sf}f}"
@@ -731,7 +724,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
 
         # Annotate with p_obs, p_pert, E_obs_stand (E_sdev), top left [05/09/2025]
         plt.text(
-            0.02, 0.98,
+            0.03, 0.99,
             f"{p_obs_str}\n"
             f"{p_pert_str}\n"
             #f"{p_obs_str} = {stats['p_obs']:.{sf}f}\n" # .5f for high r, otherwise, .3f [09/07/2025]
@@ -741,13 +734,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
             ha='left', va='top',
         )
         # Using .format could help make the numbers align [05/09/2025]
-        #plt.text(
-        #    0.02, 0.98,
-        #    "{} = {:.3f}\n{} = {:.3f}\n{} = {:.3f}\n".format(
-        #        p_obs_str, stats['p_obs'],
-        #        p_pert_str, stats['p_pert'],
-        #        stand_ed_str, stats['e_obs_stand']
-        #    ),
+
         if save_dir is not None:
             plt.savefig(path.join(save_dir, f"{col}_cdf_mc_inc_amb_{inc_amb}_{data_date}.png"), dpi=300, bbox_inches='tight')
             pickle.dump(fig3, open(path.join(save_dir, f"{col}_cdf_mc_inc_amb_{inc_amb}_{data_date}.pickle"), 'wb'))
@@ -796,7 +783,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         y_step_edges, y_step_upper = make_step(bin_edges, y_upper_hist)
 
         # Initialize figure
-        fig4 = plt.figure(figsize=(figsize_x, figsize_y), dpi=300)#, tight_layout=True)
+        fig4 = plt.figure(figsize=(figsize_x, figsize_y), dpi=300, layout='constrained')#, tight_layout=True)
         divider4 = Divider(fig4, (0, 0, 1, 1), h, v, aspect=False)
         ax4 = fig4.add_axes(divider4.get_position(),
                   axes_locator=divider4.new_locator(nx=1, ny=1))
@@ -860,7 +847,6 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         )
 
         # Original, but I have changed where='mid' to where='pre' [05/09/2025]
-        # TODO: Shouldn't I switch from bin_centers to bin_edges here as well? [05/09/2025] Try it if it still looks crap
         #plt.step(
         #    bin_centers, x_hist, 
         #    label='Low PSD', color='#061727', linewidth=1.9, where='pre'
@@ -872,9 +858,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
 
         # Rest of your formatting code remains the same...
         plt.xlabel(xlabels[col])
-        #if col == "NEA_pl_masse" or col == "NEA_pl_sma" or col == "NEA_st_age":
-        #    plt.ylabel("Probability density") # [24/10/2025]
-        if col == "NEA_pl_masse" or col == "NEA_pl_period" or col == "NEA_st_age":
+        if col == "NEA_pl_rade" or col == "NEA_pl_period" or col == "NEA_st_age":
             plt.ylabel("Probability density") # [11/03/2026]
         else:
             plt.ylabel("")
@@ -882,10 +866,13 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         plt.xlim(np.nanmin(bin_edges), np.nanmax(bin_edges))
 
         # Annotate with the number of planets in each subsample, bottom right [05/09/2025]
-        if col == "NEA_pl_masse":
-            plt.text(0.02, 0.98, r"$N_{\rm low} = $" + f"{len(x)}", transform=plt.gca().transAxes, ha='left', va='top', color='#061727', fontsize=14)
-            plt.text(0.02, 0.90, r"$N_{\rm high} = $" + f"{len(y)}", transform=plt.gca().transAxes, ha='left', va='top', color='#740937', fontsize=14)
+        if col == "NEA_pl_rade":
+            plt.text(0.98, 0.98, r"$N_{\rm low} = $" + f"{len(x)}", transform=plt.gca().transAxes, ha='right', va='top', color='#061727', fontsize=14)
+            plt.text(0.98, 0.90, r"$N_{\rm high} = $" + f"{len(y)}", transform=plt.gca().transAxes, ha='right', va='top', color='#740937', fontsize=14)
             # Moved from lower right to upper left on 17/02/2026
+        elif col == "NEA_pl_masse":
+            plt.text(0.04, 0.98, f"{len(x)}", transform=plt.gca().transAxes, ha='left', va='top', color='#061727', fontsize=14)
+            plt.text(0.04, 0.90, f"{len(y)}", transform=plt.gca().transAxes, ha='left', va='top', color='#740937', fontsize=14)
         else:
             plt.text(0.98, 0.98, f"{len(x)}", transform=plt.gca().transAxes, ha='right', va='top', color='#061727', fontsize=14)
             plt.text(0.98, 0.90, f"{len(y)}", transform=plt.gca().transAxes, ha='right', va='top', color='#740937', fontsize=14)
