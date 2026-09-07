@@ -700,7 +700,8 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
 
         # Format axes labels
         plt.xlabel(xlabels[col])
-        if col == "NEA_pl_rade" or col == "NEA_pl_period" or col == "NEA_st_age":
+        #if col == "NEA_pl_rade" or col == "NEA_pl_period" or col == "NEA_st_age":
+        if col == None: # placeholder for multi-star version [24/08/2026]
             plt.ylabel("Cumulative probability")
         else:
             plt.ylabel("")
@@ -711,7 +712,8 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         plt.xlim(np.min(grid), np.max(grid)) # Set x-limits to the grid limits
         
         # Annotate with the number of planets in each subsample, bottom right [05/09/2025]
-        if col == "NEA_pl_rade":
+        #if col == "NEA_pl_rade":
+        if col == None: # placeholder for multi-star version [24/08/2026]
             plt.text(0.98, 0.12, r"$N_{\rm low} = $" + f"{len(x)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#061727', fontsize=14)
             plt.text(0.98, 0.04, r"$N_{\rm high} = $" + f"{len(y)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#740937', fontsize=14)
         else:

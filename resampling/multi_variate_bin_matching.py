@@ -172,7 +172,7 @@ def collate_results(low_psd_resample_idx, amb_psd_resample_idx, high_psd_resampl
     headings = ["ks_p_val", "ad_p_val"]
     new_headings = ["ks", "ad"]
     if params==None:
-        params = ["st_logg", "st_mh", "NEA_st_feh", "log_st_mass", "log_st_teff", "log_st_lum", "log_distance", "NEA_st_age"]
+        params = ["st_logg", "st_mh", "log_st_mass", "log_st_teff", "log_st_lum", "log_distance", "NEA_st_age"] # "NEA_st_feh", 
     
     results = {}
 
@@ -188,7 +188,8 @@ def collate_results(low_psd_resample_idx, amb_psd_resample_idx, high_psd_resampl
         "log_st_mass_ad": 1,
         "log_st_teff_ad": 1,
         "log_st_lum_ad": 1,
-        "log_distance_ad": 1
+        "log_distance_ad": 1,
+        "NEA_st_age": 1,
         }
 
     results["collated_ks"] = sum([results[key] * weights[key] for key in results if key in weights])

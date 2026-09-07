@@ -169,7 +169,7 @@ def stats_tests_all_properties(df, low_psd_loc, amb_psd_loc, high_psd_loc, param
     headings = ["no_low_psd", "no_amb_psd", "no_high_psd", "ks_stat", "ks_p_val", "ad_stat", "ad_p_val", "ks_check", "ad_check"]
 
     if params == None:
-        params = ["st_logg", "st_mh", "NEA_st_feh", "log_st_mass", "log_st_teff", "log_st_lum", "log_distance"]
+        params = ["st_logg", "st_mh", "log_st_mass", "log_st_teff", "log_st_lum", "log_distance"] # "NEA_st_feh",
 
     results_dict = {}
 

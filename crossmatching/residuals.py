@@ -391,7 +391,7 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
                 
                 else:
                     diff = df[col1] - df[col2]
-                    diff_err_sq = ((df[cat1_err1] + np.abs(df[cat1_err2]))**2)/4 + ((df[cat2_err1] + np.abs(df[cat2_err2]))**2)/4
+                    diff_err_sq = ((df[cat1_err1] + np.abs(df[cat1_err2]))**2)/4 + ((np.abs(df[cat2_err1]) + np.abs(df[cat2_err2]))**2)/4
                     diff_err = np.sqrt( diff_err_sq.values.astype(float) ) # This was because of an error I had when including simbad distances [18/08/20260]
                     diff_over_err = diff / diff_err
                     frac_diff = 2 * diff / (df[col1] + df[col2])
@@ -414,6 +414,8 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
                 mean_error = np.nanmean(diff_err)
                 sdev_error = np.nanstd(diff_err)
 
+                mean_diff_over_mean_err = mean_diff / mean_error
+
                 # Add the results to the dictionary
                 diffs_stats[(cat1, cat2)] = {
                     "param": param,
@@ -429,6 +431,7 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
                     "mean_error": mean_error,
                     #"median_error": median_error,
                     "sdev_error": sdev_error,
+                    "mean_diff_over_mean_err": mean_diff_over_mean_err,
                     "mean_frac_diff": np.nanmean(frac_diff),
                     "sdev_frac_diff": np.nanstd(frac_diff)
                 }
@@ -443,7 +446,9 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
 
 
 
-latex_cols = ["param", "cat1", "cat2", "mean_diff", "sdev_diff", "mean_diff_over_error", "sdev_diff_over_error", "mean_frac_diff", "sdev_frac_diff"]
+#latex_cols = ["param", "cat1", "cat2", "mean_diff", "sdev_diff", "mean_diff_over_error", "sdev_diff_over_error", "mean_frac_diff", "sdev_frac_diff"]
+latex_cols = ["param", "cat1", "cat2", "mean_diff", "sdev_diff", "mean_error", "sdev_error", "mean_diff_over_error", "mean_diff_over_mean_err"]
+
 #mh_diff_stats_latex = mh_diff_stats[latex_cols].copy()
 
 # Rename param, cat1, and cat2 in line with the dictionaries

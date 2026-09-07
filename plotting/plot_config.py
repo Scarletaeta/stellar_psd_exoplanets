@@ -51,6 +51,7 @@ xlabels = {
     "log_NEA_pl_insol": r"$\log S_{\rm p}$",
     "log_NEA_pl_teq": r"$\log T_{\rm eq} \, [\rm K]$",
     "log_NEA_pl_dens": r"$\log \rho_{\rm p} \, [\rm g cm^{-3}]$",
+    "NEA_st_age": "Stellar age [Gyr]"
 }
 
 xlabels_non_log = {
@@ -62,23 +63,26 @@ xlabels_non_log = {
     "NEA_pl_i": "Inclination [deg]",
     "NEA_pl_ratror": "Planet radius / Stellar radius",
     "NEA_pl_trueobliq": "Obliquity [deg]",
-    'NEA_pl_insol': r'Insolation [S_\oplus]',
+    'NEA_pl_insol': r'Insolation \, [S_\oplus]',
     "NEA_pl_teq": "Equilibrium temperature [K]",
-    "NEA_pl_dens": r"Density [g/cm$^{3}$]",
+    "NEA_pl_dens": r"Density \, [g/cm$^{3}$]",
+    "NEA_st_age": "Stellar age [Gyr]",
+    "frac": "HJ fraction",
 }
 
 xlabels_log10 = {
-    'NEA_pl_masse': r'$\log m_p [M_\oplus]$',
-    'NEA_pl_rade': r'$\log r_p [R_\oplus]$',
-    "NEA_pl_sma": r"$\log a_p [{\rm AU}]$",
-    'NEA_pl_period': r'$\log P [{\rm days}]$',
+    'NEA_pl_masse': r'$\log m_p \, [M_\oplus]$',
+    'NEA_pl_rade': r'$\log r_p \, [R_\oplus]$',
+    "NEA_pl_sma": r"$\log a_p \, [{\rm AU}]$",
+    'NEA_pl_period': r'$\log P \, [{\rm days}]$',
     "NEA_pl_e": r"$e$",
     "NEA_pl_i": "Inclination [deg]",
     "NEA_pl_ratror": "Planet radius / Stellar radius",
     "NEA_pl_trueobliq": "Obliquity [deg]",
-    'NEA_pl_insol': r'Insolation [S_\oplus]',
+    'NEA_pl_insol': r'Insolation \, [S_\oplus]',
     "NEA_pl_teq": "Equilibrium temperature [K]",
-    "NEA_pl_dens": r"Density [g/cm$^{3}$]",
+    "NEA_pl_dens": r"Density \, [g/cm$^{3}$]",
+    "NEA_st_age": r"$\log{\tau} \, \mathrm[Gyr]$"
 }
 
 
@@ -120,6 +124,7 @@ xlabels = {
     "log_NEA_pl_insol": r"$\log S_{\rm p} \, [\rm erg \, s^{-1} \, cm^{-2}]$",
     "log_NEA_pl_teq": r"$\log T_{\rm eq} \, [\rm K]$",
     "log_NEA_pl_dens": r"$\log \rho_{\rm p} \, [\rm g cm^{-3}]$",
+    "frac": "HJ fraction",
     }
 
 
@@ -152,6 +157,8 @@ planet_definitions = { # mass [M_Earth], radius [R_Earth], period [days], sma [A
     'Hot Jupiter': {'mass': [90, 20000], 'radius': [9, 42], 'period': [0, 10], 'sma': [0, 0.08]}, 
     'Warm Jupiter': {'mass': [90, 20000], 'radius': [9, 42], 'period': [10, 200], 'sma': [0.08, 0.7]}, # 10 - 200 days, Mireles+2024
     'Cold Jupiter': {'mass': [90, 20000], 'radius': [9, 42], 'period': [200, 200000], 'sma':[0.7, 500]},
+
+    'HJ W20': {'mass': [50, 20000], 'radius':[8, 42], 'period': [0, 30], 'sma': [0, 0.2]}, # hot Jupiter definition from Winter et al. (2020)
 
     'Warm Giant': {'mass': [10, 20000], 'radius': [3.2, 42], 'period': [10, 200], 'sma':[0.08, 0.7]} 
     #'Warm Giant': {'mass': [60, 20000], 'radius': [6, 42], 'period': [20, 200], 'sma':[0.1, 0.7]} # based on rp vs period plot excess in high PSD
