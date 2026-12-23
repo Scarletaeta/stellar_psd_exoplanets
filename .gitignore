@@ -40,7 +40,7 @@ data/exoplanets/.DS_Store
 data/Gaia/__pycache__/
 data/Gaia/.ipynb_checkpoints/
 data/Gaia/.DS_Store
-results/*
+#results/*
 data/Gaia/DR3/__pycache__/
 data/Gaia/DR3/.ipynb_checkpoints/
 data/Gaia/DR3/.DS_Store
