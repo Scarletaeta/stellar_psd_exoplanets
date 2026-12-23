@@ -1,0 +1,149 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;\red255\green255\blue255;\red0\green0\blue0;\red15\green112\blue1;
+\red144\green1\blue18;\red19\green118\blue70;\red0\green0\blue255;\red108\green18\blue48;}
+{\*\expandedcolortbl;;\cssrgb\c100000\c100000\c100000;\cssrgb\c0\c0\c0;\cssrgb\c0\c50196\c0;
+\cssrgb\c63922\c8235\c8235;\cssrgb\c3529\c52549\c34510;\cssrgb\c0\c0\c100000;\cssrgb\c50588\c12157\c24706;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww17160\viewh12880\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf0 \cb2 \expnd0\expndtw0\kerning0
+plt.rcParams.update(\{\cb1 \
+\cb2     \cf4 #'text.usetex': True, # Messes up because I do not have TeX installed\cf0 \cb1 \
+\cb2     \cf4 # Use A&A font\cf0 \cb1 \
+\cb2     \cf4 #'font.family': 'serif', 'font.serif': ['Times New Roman'],\cf0 \cb1 \
+\cb2     \cf5 'font.size'\cf0 : \cf6 12\cf0 , \cf5 'axes.labelsize'\cf0 : \cf6 14\cf0 , \cf5 'axes.titlesize'\cf0 : \cf6 14\cf0 , \cf5 'xtick.labelsize'\cf0 : \cf6 14\cf0 , \cf5 'ytick.labelsize'\cf0 : \cf6 14\cf0 ,\cb1 \
+\cb2                      \cf5 'legend.fontsize'\cf0 : \cf6 12\cf0 , \cf5 'figure.titlesize'\cf0 : \cf6 14\cf0 , \cb1 \
+\cb2                      \cf5 'axes.facecolor'\cf0 : \cf5 'lightgrey'\cf0 ,\cb1 \
+\cb2                      \cf5 'axes.grid'\cf0 : \cf7 True\cf0 , \cf5 'axes.axisbelow'\cf0 : \cf7 True\cf0 , \cf4 # Put grid behind data\cf0 \cb1 \
+\cb2                      \cf5 'lines.linewidth'\cf0 : \cf6 1.2\cf0 , \cf5 'lines.markersize'\cf0 : \cf6 8\cf0 , \cf4 # Sets marker size for scatter plots but also possibly line plots\cf0 \cb1 \
+\cb2                     \cf5 'lines.markeredgecolor'\cf0 : \cf5 'none'\cf0 ,\cb1 \
+\cb2                     \cf5 'image.cmap'\cf0 : \cf5 'inferno_r'\cf0 , \cf4 # default colormap\cf0 \cb1 \
+\cb2                     \cf5 'xtick.direction'\cf0 : \cf5 'in'\cf0 , \cf5 'ytick.direction'\cf0 : \cf5 'in'\cf0 ,\cb1 \
+\cb2                     \cf5 'xtick.major.size'\cf0 : \cf6 7\cf0 , \cf5 'ytick.major.size'\cf0 :\cf6 7\cf0 , \cf4 #default 3.5\cf0 \cb1 \
+\cb2                     \cf5 'xtick.minor.size'\cf0 : \cf6 3\cf0 , \cf5 'ytick.minor.size'\cf0 :\cf6 3\cf0 , \cf4 #default 2\cf0 \cb1 \
+\cb2                     \cf4 #'patch.edgecolor': 'none', 'patch.force_edgecolor': False, \cf0 \cb1 \
+\cb2                     \cf4 #'scatter.edgecolors': 'none', #edgecolors\cf0 \cb1 \
+\cb2                     \cf4 #'scatter.s': 8, # default size\cf0 \cb1 \
+\cb2                      \cf4 #'lines.linestyle': 'dashed', # does not work with rcParams (copilot comment: use plt.plot() instead)\cf0 \cb1 \
+\cb2                      \cf4 #'lines.color': 'r',\cf0 \cb1 \
+\cb2                      \})\
+\
+\
+palette = [\cf5 '#dc267f'\cf0 , \cf5 '#ffb000'\cf0 , \cf5 '#648fff'\cf0 ] \cf7 if\cf0  inc_amb \cf7 else\cf0  [\cf5 '#dc267f'\cf0 , \cf5 '#648fff'\cf0 ] \cf4 # Pink, orange, blue\cf0 \cb1 \
+\
+\
+\cb2 st_labels = \{\cb1 \
+\cb2     \cf5 "st_logg"\cf0 : \cf5 "a"\cf0 ,\cb1 \
+\cb2     \cf5 "log_st_mass"\cf0 : \cf5 "b"\cf0 ,\cb1 \
+\cb2     \cf5 "log_st_teff"\cf0 : \cf5 "c"\cf0 ,\cb1 \
+\cb2     \cf5 "log_st_lum"\cf0 : \cf5 "d"\cf0 ,\cb1 \
+\cb2     \cf5 "st_mh"\cf0 : \cf5 "e"\cf0 ,\cb1 \
+\cb2     \cf5 "log_distance"\cf0 : \cf5 "f"\cf0 ,\cb1 \
+\cb2     \cf4 #"NEA_st_feh": "g",\cf0 \cb1 \
+\cb2     \}\cb1 \
+\
+\cb2 pl_labels = \{\cb1 \
+\cb2     \cf5 "log_NEA_pl_masse"\cf0 : \cf5 "a"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_rade"\cf0 : \cf5 "b"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_sma"\cf0 : \cf5 "c"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_period"\cf0 : \cf5 "d"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_e"\cf0 : \cf5 "e"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_i"\cf0 : \cf5 "f"\cf0 ,\cb1 \
+\cf4 \cb2 #    "NEA_pl_i": "f",\cf0 \cb1 \
+\cb2     \cf5 'log_NEA_pl_ratror'\cf0 : \cf5 "g"\cf0 ,\cb1 \
+\cb2     \cf5 'NEA_pl_ratror'\cf0 : \cf5 "g"\cf0 ,\cb1 \
+\cf4 \cb2 #    'log_NEA_pl_trueobliq': "h",\cf0 \cb1 \
+\cb2     \cf5 'NEA_pl_trueobliq'\cf0 : \cf5 "h"\cf0 ,\cb1 \
+\cb2     \cf5 'log_NEA_pl_insol'\cf0 : \cf5 "i"\cf0 ,\cb1 \
+\cb2     \cf5 'log_NEA_pl_teq'\cf0 : \cf5 "j"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_dens"\cf0 : \cf5 "k"\cf0 ,\cb1 \
+\cb2     \}\
+\
+# From histogram functions\
+xlabels = \{\cb1 \
+\cb2     \cf5 "st_logg"\cf0 : \cf7 r\cf8 "$\\log g \\, [\\rm dex]$"\cf0 ,\cb1 \
+\cb2     \cf5 "log_st_mass"\cf0 : \cf7 r\cf8 "$\\log M_\cf0 *\cf8  \\, [M_\{\\odot\}]$"\cf0 ,\cb1 \
+\cb2     \cf5 "log_st_teff"\cf0 : \cf7 r\cf8 "$\\log T_\{\\rm eff\} \\, [\\rm K]$"\cf0 ,\cb1 \
+\cb2     \cf5 "log_st_lum"\cf0 : \cf7 r\cf8 "$\\log L_\cf0 *\cf8  \\, [L_\{\\odot\}]$"\cf0 ,\cb1 \
+\cb2     \cf5 "st_mh"\cf0 : \cf5 "[M/H]"\cf0 ,\cb1 \
+\cb2     \cf4 #"NEA_st_feh": r"$[Fe/H]$ \\, [\\rm dex]",\cf0 \cb1 \
+\cb2     \cf5 "log_distance"\cf0 : \cf7 r\cf8 "$\\log d \\, [\\rm pc]$"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_masse"\cf0 : \cf7 r\cf8 "$\\log m_\{\\rm p\} \\, [M_\{\\oplus\}]$"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_rade"\cf0 : \cf7 r\cf8 "$\\log r_\{\\rm p\} \\, [R_\{\\oplus\}]$"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_sma"\cf0 : \cf7 r\cf8 "$\\log a_\{\\rm p\} \\, [\\rm AU]$"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_period"\cf0 : \cf7 r\cf8 "$\\log P \\, [\\rm days]$"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_e"\cf0 : \cf7 r\cf8 "$e$"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_i"\cf0 : \cf7 r\cf8 "$\\log i_\{\\rm p\} \\, [\\rm deg]$"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_i"\cf0 : \cf7 r\cf8 "$i_\{\\rm p\} \\, [\\rm deg]$"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_ratror"\cf0 : \cf7 r\cf8 "$r_\{\\rm p\}/R_\cf0 *\cf8 $"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_trueobliq"\cf0 : \cf7 r\cf8 "$\\log \\theta_\{\\rm p\} \\, [\\rm deg]$"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_trueobliq"\cf0 : \cf7 r\cf8 "$\\theta_\{\\rm p\} \\, [\\rm deg]$"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_insol"\cf0 : \cf7 r\cf8 "$\\log S_\{\\rm p\}$ \\, [\\rm erg \\, s^\{-1\} \\, cm^\{-2\}]$"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_teq"\cf0 : \cf7 r\cf8 "$\\log T_\{\\rm eq\} \\, [\\rm K]$"\cf0 ,\cb1 \
+\cb2     \cf5 "log_NEA_pl_dens"\cf0 : \cf7 r\cf8 "$\\log \\rho_\{\\rm p\} \\, [\\rm g cm^\{-3\}]$"\cf0 ,\cb1 \
+\cb2     \}\cb1 \
+\
+# From mc simulation functions\
+\cb2 xlabels_non_log = \{\cb1 \
+\cb2     \cf5 'NEA_pl_masse'\cf0 : \cf7 r\cf8 '$m_p [M_\\oplus]$'\cf0 ,\cb1 \
+\cb2     \cf4 #'NEA_pl_masse': r'log10(Mass [M$_\\oplus$])',\cf0 \cb1 \
+\cb2     \cf5 'NEA_pl_rade'\cf0 : \cf7 r\cf8 '$r_p [R_\\oplus]$'\cf0 ,\cb1 \
+\cb2     \cf4 #'NEA_pl_rade': r'log10(Radius [R$_\\oplus$])',\cf0 \cb1 \
+\cb2     \cf5 "NEA_pl_sma"\cf0 : \cf7 r\cf8 "$a_p \{\\rm [AU]\}"\cf0 ,\cb1 \
+\cb2     \cf4 #"NEA_pl_sma": "log10(Semi-major axis [AU])",\cf0 \cb1 \
+\cb2     \cf5 'NEA_pl_period'\cf0 : \cf7 r\cf8 'P [\{\\rm days\}]'\cf0 ,\cb1 \
+\cb2     \cf4 #'NEA_pl_period': r'log10(Period [days])',\cf0 \cb1 \
+\cb2     \cf5 "NEA_pl_e"\cf0 : \cf7 r\cf8 "$e$"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_i"\cf0 : \cf5 "Inclination [deg]"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_ratror"\cf0 : \cf5 "Planet radius / Stellar radius"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_trueobliq"\cf0 : \cf5 "Obliquity [deg]"\cf0 ,\cb1 \
+\cb2     \cf5 'NEA_pl_insol'\cf0 : \cf7 r\cf8 'Insolation [S$_\\oplus$]'\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_teq"\cf0 : \cf5 "Equilibrium temperature [K]"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_dens"\cf0 : \cf7 r\cf8 "Density [g/cm$^\{3\}$]"\cf0 ,\cb1 \
+\cb2 \}\cb1 \
+\
+\cb2 xlabels_log10 = \{\cb1 \
+\cb2     \cf4 #'NEA_pl_masse': r'Mass [M$_\\oplus$]',\cf0 \cb1 \
+\cb2     \cf5 'NEA_pl_masse'\cf0 : \cf7 r\cf8 '$\\log m_p [M_\\oplus]$'\cf0 ,\cb1 \
+\cb2     \cf4 #'NEA_pl_rade': r'Radius [R$_\\oplus$]',\cf0 \cb1 \
+\cb2     \cf5 'NEA_pl_rade'\cf0 : \cf7 r\cf8 '$\\log r_p [R_\\oplus]$'\cf0 ,\cb1 \
+\cb2     \cf4 #"NEA_pl_sma": "Semi-major axis [AU]",\cf0 \cb1 \
+\cb2     \cf5 "NEA_pl_sma"\cf0 : \cf7 r\cf8 "$\\log a_p [\{\\rm AU\}]$"\cf0 ,\cb1 \
+\cb2     \cf4 #'NEA_pl_period': r'Period [days]',\cf0 \cb1 \
+\cb2     \cf5 'NEA_pl_period'\cf0 : \cf7 r\cf8 '$\\log P [\{\\rm days\}]$)'\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_e"\cf0 : \cf7 r\cf8 "$e$"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_i"\cf0 : \cf5 "Inclination [deg]"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_ratror"\cf0 : \cf5 "Planet radius / Stellar radius"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_trueobliq"\cf0 : \cf5 "Obliquity [deg]"\cf0 ,\cb1 \
+\cb2     \cf5 'NEA_pl_insol'\cf0 : \cf7 r\cf8 'Insolation [S$_\\oplus$]'\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_teq"\cf0 : \cf5 "Equilibrium temperature [K]"\cf0 ,\cb1 \
+\cb2     \cf5 "NEA_pl_dens"\cf0 : \cf7 r\cf8 "Density [g/cm$^\{3\}$]"\cf0 ,\cb1 \
+\cb2 \}\cb1 \
+\
+\
+\
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb2 # Figure sizes\cf0 \cb1 \
+\cf4 \cb2 # single column\cf0 \cb1 \
+\cf4 \cb2 # 2 cols, 2 rows (was used when share x and share y): 8, 8\cf0 \cb1 \
+\cf4 \cb2 # 3 cols, 2 rows: 8, 6\cf0 \cb1 \
+\
+\cf4 \cb2 # double column\cf0 \cb1 \
+\cf4 \cb2 # 6 cols, 2 rows: 16, 5 \
+\
+# Single plot with colorbar to be added to 2 cols 3 rows subplots: 5, 4\
+# (velocity and spatial plots)\
+# Single plot no colorbar to be added to 2 cos 3 rows subplots: 5, 4\
+# (shares with the above plots with colorbars)\
+\
+#### When saving a figure\
+# \cf0 dpi=\cf6 300\cf0 , bbox_inches=\cf5 'tight'\cf0 \cb1 \
+\cf4 \cb2 \
+\
+#### Legends\
+# framealpha=0 for no background\
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb1 \
+}

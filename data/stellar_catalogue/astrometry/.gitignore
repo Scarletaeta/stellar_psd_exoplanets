@@ -1,0 +1,12 @@
+# Ignore everything in this directory
+*
+# Except for this file
+!.gitignore
+
+# And except for these things
+!.figures/
+!.host_stars_cartesian_kinematic_2025_01_23_v2.pickle
+!.host_stars_6d_2025_01_23.pickle
+!.host_stars_6d_2025_01_23.csv
+!.host_stars_astrometry_2025_01_23.pickle
+!.host_stars_astrometry_2025_01_23.csv
