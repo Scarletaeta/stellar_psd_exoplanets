@@ -7,8 +7,7 @@ import seaborn as sns
 import pickle
 
 import pandas as pd
-# pandas settings to print all columns
-pd.set_option('display.max_columns', None)
+#pd.set_option('display.max_columns', None)
 pd.options.mode.use_inf_as_na = True
 from os import path
 import sys
@@ -50,7 +49,6 @@ def pooled_sd(x, y, exact=True):
 
 
 
-#def ed_stats(x, y, e_observed, e_null, verbose=False):
 def ed_stats(x, y, e_pert, e_null, verbose=False): # [26/06/2025]
 
     """
@@ -64,22 +62,17 @@ def ed_stats(x, y, e_pert, e_null, verbose=False): # [26/06/2025]
     """
 
     # Energy distance between the two samples
-    #e_original = energy_distance(x, y) # This is for unlogged data
     e_obs = energy_distance(x, y) # This is for unlogged data
 
     # Mean observed energy distance
-    #e_observed_mean = np.mean(e_observed)
     e_pert_mean = np.mean(e_pert) #[26/06/2025]
 
     # Standard deviation of the pooled (original) samples
     pooled_sdev = pooled_sd(x, y)
 
     # Standardised energy distance:
-    #e_standardised = e_observed_mean / pooled_sdev
-    # Yes, DS now says it should be the original ED. [25/06/2025]
-    # #It says that e_observed_mean / pooled_sdev could be used to check for error amplification
     e_obs_standard = e_obs / pooled_sdev # [25/06/2025]
-    e_pert_standard = e_pert_mean / pooled_sdev # [26/06/2025]
+    e_pert_standard = e_pert_mean / pooled_sdev # e_observed_mean / pooled_sdev used to check for error amplification [26/06/2025]
 
     stats = {
         'e_obs': e_obs, # [26/06/2025]
@@ -89,8 +82,6 @@ def ed_stats(x, y, e_pert, e_null, verbose=False): # [26/06/2025]
         'e_pert_mean': e_pert_mean, # [26/06/2025]
         'e_pert_stand': e_pert_standard, # [26/06/2025]
         'p_pert': np.mean(e_null >= e_pert_mean), # [26/06/2025]
-        # According to DS, the e_observed here should be the original e_observed?!
-        #'p_val': np.mean(e_null >= e_original), # [25/06/2025]
         
         'e_null_mean': np.mean(e_null), # This is of little use. It is the ED of the null (perturbed pooled) samples.
 
@@ -100,25 +91,12 @@ def ed_stats(x, y, e_pert, e_null, verbose=False): # [26/06/2025]
         'x_sdev': np.std(x),
         'y_sdev': np.std(y),
         'pooled_sdev': pooled_sdev,
-
-        #'e_obs_over_e_obs_stand': e_obs / e_obs_standard, # If the pooled standard deviation is (much) larger than this ratio, the observed energy distance is smaller than expected.
-        # I don't think that this is useful [26/06/2025]
         }
     
     if verbose:
         # Make into a df:
         stats_df = pd.DataFrame(stats, index=[0])
         print(stats_df)
-        #print(f"Observed energy distance: {e_obs:.3f}")
-        #print(f"Standardised observed energy distance: {e_obs_standard:.3f}")
-        #print(f"i.e. the original distribution differ by {e_obs_standard:.2%} pooled standard deviations.")
-        #print(f"Observed p-value: {stats['p_val']:.3f}")
-        #print(f"Energy distance of the original samples: {e_original:.3f}")
-        #print(f"Null energy disatnce: {np.mean(e_null):.3f}")
-        #print(f"Effect of errors: {stats['error_amp']:.3f}")
-        #print(f"Pooled standard deviation: {pooled_sdev:.3f}")
-        #print(f"Ratio of the observed energy distance to the standardised energy distance: {stats['e_original_over_standard']:.3f}")
-        #print(f"If pooled standard deviation ({pooled_sdev:.3f}) is >>, {stats['e_original_over_standard']:.3f}, then the effect size is small.")
 
     return stats
 
@@ -153,7 +131,6 @@ def perturb_data(values, errs1, errs2, minimum=None, maximum=None, log10=False):
         raise ValueError("Positive errors (errs1) cannot be negative.")
     if np.any(errs2 < 0):
         print("Warning: Some errs2 are negative. Converting to absolute values.")
-        # TODO: if you plot true obliquities, you may need to change this. But actually, it is probably fine!
         errs2 = np.abs(errs2)
     # Check if any values are negative
     if np.any(values < 0):
@@ -165,12 +142,11 @@ def perturb_data(values, errs1, errs2, minimum=None, maximum=None, log10=False):
 
     if log10 and minimum is None:
         minimum = 1e-30  # Set a default minimum value for log10 conversion
-    # TODO: eccentricity has a lot of lower bounds below or extremely close to zero. This is not a problem, but it may be worth checking. [29/04/2025]
-    # If using log10, you will have to drop any values whose errors take them <= 0. [29/04/2025]
-    # TODO: in the notebook, make a dictionary to set which values will use log10 [29/04/2025]
-    # For those that use log10, drop any values <= 0
+    # Note that eccentricity has a lot of lower bounds below or extremely close to zero.
     
     # Raise waring if any bounds are below the minimum value (if set)
+    # If using log10, you will have to drop any values whose errors take them <= 0. [29/04/2025]
+    # For those that use log10, drop any values <= 0
     if minimum is not None:
         if np.any(lower < minimum):
             print(f"Warning: Some lower bounds are below the minimum value set, {minimum}. Setting them to {minimum}.")
@@ -180,7 +156,6 @@ def perturb_data(values, errs1, errs2, minimum=None, maximum=None, log10=False):
             upper = np.maximum(upper, minimum)
     
     # Raise a warning if any bounds are above the maximum value (if set)
-    # You may wish to switch to an error here, but this is a warning for now [22/04/2025].
     if maximum is not None:
         if np.any(lower > maximum):
             print(f"Warning: Some lower bounds are above the maximum value set, {maximum}. Setting them to {maximum}.")
@@ -231,10 +206,6 @@ def pool_data(x, y, seed=42):
     if not isinstance(y, np.ndarray):
         y = np.array(y)
     
-    # Check if x and y have the same shape
-    #if x.shape != y.shape:
-    #    raise ValueError("Data arrays must have the same shape.")
-    
     # Pool the data
     pooled = np.concatenate((x, y))
 
@@ -272,9 +243,6 @@ def get_subsamples(df, col, class_col="class"):
     y_errs2 = np.abs( np.array(df.loc[psd_loc['high_psd_loc'], f"{col}err2"]) ) # Negative errors for Y
 
     # Check if x and y have the same shape
-    #if x.shape != y.shape:
-    #    raise ValueError("Data arrays must have the same shape.")
-    # Check if x_errs1, x_errs2, y_errs1, and y_errs2 have the same shape as x and y
     if x_errs1.shape != x.shape or x_errs2.shape != x.shape or y_errs1.shape != y.shape or y_errs2.shape != y.shape:
         raise ValueError("Error arrays must have the same shape as data arrays.")
     # Check if any errors are negative
@@ -307,22 +275,7 @@ def mc_simulation(df, col, class_col="class", n=1000, log10=False, verbose=False
     :return: Dictionary with energy distance statistics
     """
     
-    # Get the indices of the low and high PSDs
-    #psd_loc, _ = separate_psds_v2(df, verbose=False, class_col=class_col)
-
-    # Set up the data arrays
-    #x = np.array(df.loc[psd_loc['low_psd_loc'], col])                           # Subsample 1 periods
-    #y = np.array(df.loc[psd_loc['high_psd_loc'], col])                          # Subsample 2 periods
-    #x_errs1 = np.array(df.loc[psd_loc['low_psd_loc'], f"{col}err1"])            # Positive errors for X 
-    #x_errs2 = np.abs( np.array(df.loc[psd_loc['low_psd_loc'], f"{col}err2"]) )  # Negative errors for X
-    #y_errs1 = np.array(df.loc[psd_loc['high_psd_loc'], f"{col}err1"])           # Positive errors for Y
-    #y_errs2 = np.abs( np.array(df.loc[psd_loc['high_psd_loc'], f"{col}err2"]) ) # Negative errors for Y
     x, y, x_errs1, x_errs2, y_errs1, y_errs2 = get_subsamples(df, col, class_col=class_col)
-
-    # Check if x and y have the same shape
-    # Now done in get_subsamples [23/04/2025]
-    #if x.shape != y.shape:
-    #    raise ValueError("Data arrays must have the same shape.")
     
     # Empty arrays to store the observed and null energy distances
     e_observed = np.zeros(n)
@@ -352,10 +305,6 @@ def mc_simulation(df, col, class_col="class", n=1000, log10=False, verbose=False
         y_perturbed = perturb_data(y, y_errs1, y_errs2, log10=log10)
         x_perturbed_store.append(x_perturbed)
         y_perturbed_store.append(y_perturbed)
-
-        # Compute histograms
-        #x_perturbed_hist.append(np.histogram(x_perturbed, bins=30, density=True)) 
-        #y_perturbed_hist.append(np.histogram(y_perturbed, bins=30, density=True))
 
         # Compute the CDFs
         x_perturbed_ecdf = ECDF(x_perturbed) # This will be in log10 if log10 is True
@@ -435,21 +384,7 @@ def common_grid_from_df(df, col, class_col="class", log10=False, N=500):
     # Get the indices of the low and high PSDs
     psd_loc, _ = separate_psds_v2(df, verbose=False, class_col=class_col)
 
-    # Set up the data arrays
-    #x = np.array(df.loc[psd_loc['low_psd_loc'], col])                           # Subsample 1 periods
-    #y = np.array(df.loc[psd_loc['high_psd_loc'], col])                          # Subsample 2 periods
-    #x_errs1 = np.array(df.loc[psd_loc['low_psd_loc'], f"{col}err1"])            # Positive errors for X 
-    #x_errs2 = np.abs( np.array(df.loc[psd_loc['low_psd_loc'], f"{col}err2"]) )  # Negative errors for X
-    #y_errs1 = np.array(df.loc[psd_loc['high_psd_loc'], f"{col}err1"])           # Positive errors for Y
-    #y_errs2 = np.abs( np.array(df.loc[psd_loc['high_psd_loc'], f"{col}err2"]) ) # Negative errors for Y
-    #x, y, x_errs1, x_errs2, y_errs1, y_errs2 = get_subsamples(df, col, class_col=class_col)
-
-    # Check if x and y have the same shape
-    #if x.shape != y.shape:
-    #    raise ValueError("Data arrays must have the same shape.")
-
     # Create a grid of x-axis values
-    #grid = common_grid(x, y, x_errs1, x_errs2, y_errs1, y_errs2, log10=log10, N=N)
     grid = common_grid(get_subsamples(df, col, class_col=class_col), log10=log10, N=N)
 
     return grid
@@ -465,11 +400,7 @@ def cdf_confidence_bands(cdfs, grid, alpha=0.05):
     :param ecdf: If True, use the empirical CDFs. If False, calculate histograms.
     :return: Lower and upper bounds of the confidence bands
     """
-    # Ensure cdfs is a numpy array
-    #if not isinstance(cdfs, np.ndarray):
-    #    cdfs = np.array(cdfs)
-    #    raise ValueError("cdfs must be a numpy array.") # Not sure whether this does have to be or should be a numpy array [29/04/2025]
-    
+
     # Ensure grid is a numpy array
     if not isinstance(grid, np.ndarray):
     #    grid = np.array(grid)
@@ -501,9 +432,6 @@ def hist_confidence_bands(data, grid, alpha=0.05, return_hist=1000):
     if not isinstance(data, np.ndarray):
         data = np.array(data)
         print("Warning: data is not a numpy array. Converting to numpy array (mc_simulation_finctions.hist_confidence_bands().")
-        #print(data)
-    #    raise ValueError("data must be a numpy array.")
-    
     
     # Ensure grid is a numpy array
     if not isinstance(grid, np.ndarray):
@@ -511,12 +439,10 @@ def hist_confidence_bands(data, grid, alpha=0.05, return_hist=1000):
         raise ValueError("Grid must be a numpy array.")
     
     # Create the histograms
-    #hist_counts, _ = np.array([np.histogram(d, bins=grid, density=True)[0] for d in data])
-    # density=True: the integral over the range is 1
     # If bins is a sequence, it defines a monotonically increasing array of bin edges, including the rightmost edge, allowing for non-uniform bin widths.
     hist_counts = np.array([np.histogram(d, bins=grid, density=True)[0] for d in data]) # [26/06/2025]
     # Each row of hist_counts contains the histogram bin counts (densities) for one perturbed sample, and each column corresponds to a particular bin.
-    # It does NOT contain the bin edges.
+    # It does NOT contain the bin edges. 
     # It only contains the histogram values (the first element of the tuple returned by np.histogram). 
 
     # Calculate the lower and upper bounds of the alpha-level confidence bands
@@ -530,8 +456,6 @@ def hist_confidence_bands(data, grid, alpha=0.05, return_hist=1000):
 
 
 
-#figsize_x = 5 # [05/09/2025] again on [02/01/2026]
-#figsize_y = 5
 
 figsize_x = 4 # [15/09/2025]
 figsize_y = 4
@@ -539,8 +463,6 @@ figsize_y = 4
 titles = {
     'NEA_pl_masse': 'a',
     'NEA_pl_rade': 'b',
-    #"NEA_pl_sma": 'c',
-    #'NEA_pl_period': 'd',
     "NEA_pl_sma": 'd', # [11/03/2026]
     'NEA_pl_period': 'c', # [11/03/2026]
     "NEA_pl_e": "e",
@@ -659,7 +581,6 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         ### Plot the CDFs with confidence bands
         # Create a common grid for the CDFs
         grid = common_grid(x, y, x_errs1, x_errs2, y_errs1, y_errs2, log10=log10, N=500)
-        #grid = common_grid_from_df(df, col, class_col=class_col, log10=log10, N=500) # This function does not work [29/04/2025]
         
         # Calculate the confidence bands for the CDFs
         x_lower, x_upper = cdf_confidence_bands(x_perturbed_cdfs, grid, alpha=alpha)
@@ -707,13 +628,12 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
             plt.ylabel("")
 
         #Axes limits
-        #plt.xlim(axes_lims[col][0], axes_lims[col][1])
         plt.ylim(0, 1.02)
         plt.xlim(np.min(grid), np.max(grid)) # Set x-limits to the grid limits
         
         # Annotate with the number of planets in each subsample, bottom right [05/09/2025]
-        #if col == "NEA_pl_rade":
-        if col == None: # placeholder for multi-star version [24/08/2026]
+        if col == "NEA_pl_rade":
+        #if col == None: # placeholder for multi-star version [24/08/2026]
             plt.text(0.98, 0.12, r"$N_{\rm low} = $" + f"{len(x)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#061727', fontsize=14)
             plt.text(0.98, 0.04, r"$N_{\rm high} = $" + f"{len(y)}", transform=plt.gca().transAxes, ha='right', va='bottom', color='#740937', fontsize=14)
         else:
@@ -729,19 +649,14 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
             0.03, 0.99,
             f"{p_obs_str}\n"
             f"{p_pert_str}\n"
-            #f"{p_obs_str} = {stats['p_obs']:.{sf}f}\n" # .5f for high r, otherwise, .3f [09/07/2025]
-            #f"{p_pert_str} = {stats['p_pert']:.{sf}f}\n" # .5f for high r, otherwise, .3f [09/07/2025]
             f"{stand_e_str} = {stats['e_obs_stand']:.3f}\n",
             transform=plt.gca().transAxes,
             ha='left', va='top',
         )
-        # Using .format could help make the numbers align [05/09/2025]
-
         if save_dir is not None:
             plt.savefig(path.join(save_dir, f"{col}_cdf_mc_inc_amb_{inc_amb}_{data_date}.png"), dpi=300, bbox_inches='tight')
             with open(path.join(save_dir, f"{col}_cdf_mc_inc_amb_{inc_amb}_{data_date}.pickle"), 'wb') as f3:
                 pickle.dump(fig3, f3) # [17/11/2026]
-            #pickle.dump(fig3, open(path.join(save_dir, f"{col}_cdf_mc_inc_amb_{inc_amb}_{data_date}.pickle"), 'wb'))
 
         if show:
             plt.show()
@@ -804,19 +719,6 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
             alpha=0.3, step='pre'
         )
 
-        # Plot sample perturbed histograms (as before)
-        # Original, but I have changed where='mid' to where='pre' [05/09/2025]
-        #for hist in x_hists_sample:
-        #    plt.step(
-        #        bin_centers, hist, 
-        #        color='#00539a', linewidth=0.2, alpha=0.5, where='mid'
-        #    )
-        #for hist in y_hists_sample:
-        #    plt.step(
-        #        bin_centers, hist, 
-        #        color='#d02670', linewidth=0.2, alpha=0.5, where='mid'
-        #    )
-
         # Perturbed distributions new version [16/09/2025]
         for hist in x_hists_sample:
             plt.step(
@@ -837,7 +739,6 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
             x_hist, _ = np.histogram(x, bins=bin_edges, density=True)
             y_hist, _ = np.histogram(y, bins=bin_edges, density=True)
 
-        # If switching from 'mid' to 'pre' does not work, you can try the following [05/09/2025]
         x_step_edges, x_hist_step = make_step(bin_edges, x_hist) # [05/09/2025]
         y_step_edges, y_hist_step = make_step(bin_edges, y_hist) # [05/09/2025]
 
@@ -850,20 +751,10 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
             label='High PSD', color='#740937', linewidth=1.9, where='pre'
         )
 
-        # Original, but I have changed where='mid' to where='pre' [05/09/2025]
-        #plt.step(
-        #    bin_centers, x_hist, 
-        #    label='Low PSD', color='#061727', linewidth=1.9, where='pre'
-        #)
-        #plt.step(
-        #    bin_centers, y_hist, 
-        #    label='High PSD', color='#740937', linewidth=1.9, where='pre'
-        #)
-
         # Rest of your formatting code remains the same...
         plt.xlabel(xlabels[col])
         if col == "NEA_pl_rade" or col == "NEA_pl_period" or col == "NEA_st_age":
-            plt.ylabel("Probability density") # [11/03/2026]
+            plt.ylabel("Probability density") 
         else:
             plt.ylabel("")
         plt.ylim(bottom=0)
@@ -873,7 +764,6 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         if col == "NEA_pl_rade":
             plt.text(0.98, 0.98, r"$N_{\rm low} = $" + f"{len(x)}", transform=plt.gca().transAxes, ha='right', va='top', color='#061727', fontsize=14)
             plt.text(0.98, 0.90, r"$N_{\rm high} = $" + f"{len(y)}", transform=plt.gca().transAxes, ha='right', va='top', color='#740937', fontsize=14)
-            # Moved from lower right to upper left on 17/02/2026
         elif col == "NEA_pl_masse":
             plt.text(0.04, 0.98, f"{len(x)}", transform=plt.gca().transAxes, ha='left', va='top', color='#061727', fontsize=14)
             plt.text(0.04, 0.90, f"{len(y)}", transform=plt.gca().transAxes, ha='left', va='top', color='#740937', fontsize=14)
@@ -884,8 +774,7 @@ def run_mc_simulations(df, col, class_col="class", inc_amb=True, n_mc=1000, alph
         if save_dir is not None:
             plt.savefig(path.join(save_dir, f"{col}_hist_mc_inc_amb_{inc_amb}_{data_date}.png"), dpi=300, bbox_inches='tight')
             with open(path.join(save_dir, f"{col}_hist_mc_inc_amb_{inc_amb}_{data_date}.pickle"), 'wb') as f4:
-                pickle.dump(fig4, f4) # [17/11/2026]
-            #pickle.dump(fig4, open(path.join(save_dir, f"{col}_hist_mc_inc_amb_{inc_amb}_{data_date}.pickle"), 'wb'))
+                pickle.dump(fig4, f4) 
         if show:
             plt.show()
         plt.close(fig4)

@@ -310,7 +310,6 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
         num_comparisons = len(catalogues) * (len(catalogues) - 1) // 2
 
         # Initialise a diff df, to store the names of cat1, cat2, and the sdev of the differences
-        #diffs_stats = pd.DataFrame(columns=["cat1", "cat2", "mean_diff", "median_diff", "sdev_diff", "mean_diff_over_error", "median_diff_over_error", "sdev_diff_over_error", "mse"])
         diffs_stats = {}
 
         # Loop over the catalogues, but avoid repeating the same pair
@@ -356,8 +355,6 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
                 elif f"{cat2}{param}err" in df.columns:
                     cat2_err1 = f"{cat2}{param}err"
                 else:
-                    #cat2_err1 = np.nan
-                    #print(f"Warning: No error column found for {col2}. Setting error to NaN.")
                     print(f"Warning: No +ve error column found for col2 ({col2}). Using the same error column as col1 ({col1}).")
                     cat2_err1 = cat1_err1
 
@@ -374,18 +371,13 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
                     print(f"Warning: No error column found for col1 ({col1}). Using the same error column as col2 ({col2}).")
                     cat1_err1 = cat2_err1
                     cat1_err2 = cat2_err2
-                #else:
-                    # Set all errors as 10% of the values
-                    #print(f"Warning: No error column found for col1 ({col1}) or col2 ({col2}). Setting errors to 10% of the values.")
-                    # TODO: to use this, you will need to assigne the actual error columns to the errorsß
 
                 if logarithmic:
-                    # I am not super sure whether I should use this or not... [14/08/2026]
-                    # Do not use it for now, as I do not unlog [M/H] or logg. I am checking the agreeming on the logged values
+                    # Do not use it for now, as I do not unlog [M/H] or logg. I am checking the agreement of yteh logged values
                     diff = 10**df[col1] - 10**df[col2]
                     diff_err = np.sqrt( (10**df[cat1_err1] + 10**np.abs(df[cat1_err2]))**2/4 + (10**df[cat2_err1] + 10**np.abs(df[cat2_err2]))**2/4 )
                     diff_over_err = diff / diff_err
-                    # But then re-log it??
+                    # But then re-log it?
                     # Fractional difference = (a - b) / ((a + b)/2)
                     fac_diff = 2 * diff / (10**df[col1] - 10**df[col2])
                 
@@ -446,21 +438,4 @@ def calc_diffs(df, params, catalogues=None, logarithmic=False, add_diff_to_df=Fa
 
 
 
-#latex_cols = ["param", "cat1", "cat2", "mean_diff", "sdev_diff", "mean_diff_over_error", "sdev_diff_over_error", "mean_frac_diff", "sdev_frac_diff"]
 latex_cols = ["param", "cat1", "cat2", "mean_diff", "sdev_diff", "mean_error", "sdev_error", "mean_diff_over_error", "mean_diff_over_mean_err"]
-
-#mh_diff_stats_latex = mh_diff_stats[latex_cols].copy()
-
-# Rename param, cat1, and cat2 in line with the dictionaries
-#mh_diff_stats_latex["param"] = mh_diff_stats["param"].apply(lambda x: params_dict[x])
-#mh_diff_stats_latex["cat1"] = mh_diff_stats["cat1"].apply(lambda x: catalogues[x])
-#mh_diff_stats_latex["cat2"] = mh_diff_stats["cat2"].apply(lambda x: catalogues[x])
-
-# Rename the columns
-#new_latex_cols = ["Param.", "Cat. 1", "Cat. 2", "Mean offset", "Sdev offset", "Mean offset-over-error", "Sdev offset-over-error", "Mean fractional offset", "Sdev fractional offset"]
-
-# Convert to latex table
-#caption = ""
-#print(mh_diff_stats_latex.to_latex(columns=latex_cols, na_rep='-', float_format="{:0.3f}".format, sparsify=True, multicolumn=False, multirow=False, bold_rows=False, escape=False, label='table:', caption=caption, position='', index=False))
-
-#mh_diff_stats_latex
